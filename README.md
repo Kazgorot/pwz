@@ -19,6 +19,10 @@
    - `WarehouseDoor` — дверь со складом;
    - `ShiftManager` — объект управления сменой.
 
+## Blockout сцена
+
+В Unity выбери `PVZ > Build Blockout Scene`. Editor-скрипт создаст `Assets/Scenes/PVZBlockout.unity` с помещениями, игроком и интерактивными зонами.
+
 Unity в песочнице недоступен, поэтому код не компилировался и не запускался в редакторе.
 
 ## Управление

@@ -1,0 +1,89 @@
+using System.IO;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+
+namespace PvzPrototype.Editor
+{
+    public static class PVZSceneBuilder
+    {
+        [MenuItem("PVZ/Build Blockout Scene")]
+        static void Build()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            GameObject root = new GameObject("PVZ Blockout");
+
+            CreateCube(root.transform, "Entry Floor", new Vector3(-8f, 0f, 0f), new Vector3(2f, 0.2f, 8f), new Color(0.08f, 0.1f, 0.14f));
+            CreateCube(root.transform, "Counter Floor", new Vector3(-4f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.85f, 0.85f, 0.85f));
+            CreateCube(root.transform, "Office Floor", new Vector3(0f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.14f, 0.17f, 0.23f));
+            CreateCube(root.transform, "Fitting Floor", new Vector3(4f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.23f, 0.12f, 0.23f));
+            CreateCube(root.transform, "Warehouse Floor", new Vector3(9f, 0f, 0f), new Vector3(6f, 0.2f, 8f), new Color(0.14f, 0.16f, 0.2f));
+
+            Color wallColor = new Color(0.27f, 0.31f, 0.4f);
+            CreateCube(root.transform, "Left Wall", new Vector3(-9.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 8f), wallColor);
+            CreateCube(root.transform, "Right Wall", new Vector3(12.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 8f), wallColor);
+            CreateCube(root.transform, "Back Wall", new Vector3(1.5f, 1.5f, -4.1f), new Vector3(21.2f, 3f, 0.2f), wallColor);
+
+            GameObject counter = CreateCube(root.transform, "Order Counter", new Vector3(-4f, 0.75f, 0f), new Vector3(2f, 1.5f, 1f), Color.white);
+            counter.AddComponent<OrderCounter>();
+
+            GameObject monitor = CreateCube(root.transform, "Camera Station", new Vector3(0f, 1.2f, -2f), new Vector3(1.5f, 1f, 0.2f), new Color(0.05f, 0.08f, 0.12f));
+            monitor.AddComponent<CameraStation>();
+
+            GameObject cabin = CreateCube(root.transform, "Fitting Cabin", new Vector3(3f, 1.5f, -2f), new Vector3(0.8f, 3f, 1.5f), new Color(0.1f, 0.05f, 0.1f));
+            cabin.AddComponent<FittingRoom>();
+            CreateCube(root.transform, "Fitting Cabin 2", new Vector3(4f, 1.5f, -2f), new Vector3(0.8f, 3f, 1.5f), new Color(0.1f, 0.05f, 0.1f));
+            CreateCube(root.transform, "Fitting Cabin 3", new Vector3(5f, 1.5f, -2f), new Vector3(0.8f, 3f, 1.5f), new Color(0.1f, 0.05f, 0.1f));
+
+            for (int i = 0; i < 3; i++)
+                CreateCube(root.transform, "Shelf " + i, new Vector3(8f, 0.75f, -2f + i * 2f), new Vector3(4f, 1.5f, 0.8f), new Color(0.23f, 0.26f, 0.32f));
+
+            GameObject door = CreateCube(root.transform, "Warehouse Door", new Vector3(11f, 1.5f, 3f), new Vector3(2f, 3f, 0.2f), new Color(0.08f, 0.1f, 0.14f));
+            WarehouseDoor doorComponent = door.AddComponent<WarehouseDoor>();
+            doorComponent.DoorVisual = door.transform;
+
+            GameObject player = new GameObject("Player");
+            player.transform.position = new Vector3(0f, 0.1f, 2f);
+            CharacterController character = player.AddComponent<CharacterController>();
+            character.height = 2f;
+            character.center = new Vector3(0f, 1f, 0f);
+            FirstPersonController firstPerson = player.AddComponent<FirstPersonController>();
+            player.AddComponent<PlayerInteraction>();
+
+            GameObject cam = new GameObject("Main Camera");
+            cam.tag = "MainCamera";
+            cam.transform.SetParent(player.transform, false);
+            cam.transform.localPosition = new Vector3(0f, 1.6f, 0f);
+            cam.AddComponent<Camera>();
+            cam.AddComponent<AudioListener>();
+            firstPerson.CameraTransform = cam.transform;
+
+            new GameObject("Shift Manager").AddComponent<ShiftManager>();
+
+            GameObject lightObject = new GameObject("Directional Light");
+            Light light = lightObject.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 0.7f;
+            lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+
+            Directory.CreateDirectory("Assets/Scenes");
+            EditorSceneManager.SaveScene(scene, "Assets/Scenes/PVZBlockout.unity");
+            Debug.Log("PVZ blockout scene saved to Assets/Scenes/PVZBlockout.unity");
+        }
+
+        static GameObject CreateCube(Transform parent, string name, Vector3 position, Vector3 scale, Color color)
+        {
+            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = position;
+            go.transform.localScale = scale;
+
+            Renderer renderer = go.GetComponent<Renderer>();
+            if (renderer != null)
+                renderer.material.color = color;
+
+            return go;
+        }
+    }
+}

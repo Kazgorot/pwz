@@ -14,6 +14,12 @@ namespace PvzPrototype
         float verticalRotation;
         float verticalVelocity;
 
+        public Transform CameraTransform
+        {
+            get => cameraTransform;
+            set => cameraTransform = value;
+        }
+
         void Awake()
         {
             controller = GetComponent<CharacterController>();

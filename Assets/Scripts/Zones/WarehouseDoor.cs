@@ -14,6 +14,12 @@ namespace PvzPrototype
         [SerializeField] DoorState state = DoorState.Closed;
         [SerializeField] Transform doorVisual;
 
+        public Transform DoorVisual
+        {
+            get => doorVisual;
+            set => doorVisual = value;
+        }
+
         public override string Prompt
         {
             get
