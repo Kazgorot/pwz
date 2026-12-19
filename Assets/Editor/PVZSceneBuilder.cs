@@ -62,6 +62,23 @@ namespace PvzPrototype.Editor
             secondFigure.transform.position = new Vector3(-6f, 1f, 0f);
             secondFigure.SetActive(false);
             anomaly.SecondFigure = secondFigure;
+
+            GameObject duplicateClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            duplicateClient.name = "Duplicate Client";
+            duplicateClient.transform.position = new Vector3(-7f, 1f, 0f);
+            duplicateClient.SetActive(false);
+            anomaly.DuplicateClient = duplicateClient;
+
+            GameObject roomLightObject = new GameObject("Room Light");
+            roomLightObject.transform.SetParent(root.transform, false);
+            Light roomLight = roomLightObject.AddComponent<Light>();
+            roomLight.type = LightType.Point;
+            roomLight.intensity = 1f;
+            roomLightObject.transform.position = new Vector3(0f, 3f, 0f);
+            anomaly.RoomLight = roomLight;
+
+            AudioSource anomalyFootsteps = anomalyClient.AddComponent<AudioSource>();
+            anomaly.FootstepsSource = anomalyFootsteps;
             anomaly.Kind = AnomalyController.AnomalyKind.SecondFigure;
 
             GameObject monitor = CreateCube(root.transform, "Camera Station", new Vector3(0f, 1.2f, -2f), new Vector3(1.5f, 1f, 0.2f), new Color(0.05f, 0.08f, 0.12f));
