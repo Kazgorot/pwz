@@ -56,7 +56,13 @@ namespace PvzPrototype.Editor
             anomalyClientController.IsAnomaly = true;
             AnomalyController anomaly = anomalyClient.AddComponent<AnomalyController>();
             anomaly.Client = anomalyClientController;
-            anomaly.Kind = AnomalyController.AnomalyKind.Stalker;
+
+            GameObject secondFigure = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            secondFigure.name = "Second Figure";
+            secondFigure.transform.position = new Vector3(-6f, 1f, 0f);
+            secondFigure.SetActive(false);
+            anomaly.SecondFigure = secondFigure;
+            anomaly.Kind = AnomalyController.AnomalyKind.SecondFigure;
 
             GameObject monitor = CreateCube(root.transform, "Camera Station", new Vector3(0f, 1.2f, -2f), new Vector3(1.5f, 1f, 0.2f), new Color(0.05f, 0.08f, 0.12f));
             CameraStation cameraStation = monitor.AddComponent<CameraStation>();
@@ -84,7 +90,7 @@ namespace PvzPrototype.Editor
             character.height = 2f;
             character.center = new Vector3(0f, 1f, 0f);
             FirstPersonController firstPerson = player.AddComponent<FirstPersonController>();
-            player.AddComponent<PlayerInteraction>();
+            PlayerInteraction playerInteraction = player.AddComponent<PlayerInteraction>();
 
             GameObject cam = new GameObject("Main Camera");
             cam.tag = "MainCamera";
@@ -93,6 +99,15 @@ namespace PvzPrototype.Editor
             cam.AddComponent<Camera>();
             cam.AddComponent<AudioListener>();
             firstPerson.CameraTransform = cam.transform;
+
+            FittingRoom fittingRoom = cabin.GetComponent<FittingRoom>();
+            GameObject peekPoint = new GameObject("Peek Point");
+            peekPoint.transform.SetParent(root.transform, false);
+            peekPoint.transform.position = new Vector3(3f, 1.6f, -1f);
+            peekPoint.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+            fittingRoom.PeekPoint = peekPoint.transform;
+            fittingRoom.FirstPerson = firstPerson;
+            fittingRoom.PlayerInteraction = playerInteraction;
 
             GameObject lightObject = new GameObject("Directional Light");
             Light light = lightObject.AddComponent<Light>();
