@@ -16,6 +16,7 @@ namespace PvzPrototype
         [SerializeField] CounterState state = CounterState.Waiting;
         [SerializeField] bool clothingOrder = true;
         [SerializeField] ClientController client;
+        [SerializeField] ShiftManager shiftManager;
 
         public CounterState State => state;
 
@@ -23,6 +24,12 @@ namespace PvzPrototype
         {
             get => client;
             set => client = value;
+        }
+
+        public ShiftManager Shift
+        {
+            get => shiftManager;
+            set => shiftManager = value;
         }
 
         public override string Prompt
@@ -66,15 +73,11 @@ namespace PvzPrototype
                     }
                     else
                     {
-                        state = CounterState.Issued;
-                        if (client != null)
-                            client.Issue();
+                        IssueToClient();
                     }
                     break;
                 case CounterState.TryingOn:
-                    state = CounterState.Issued;
-                    if (client != null)
-                        client.Issue();
+                    IssueToClient();
                     break;
                 case CounterState.Issued:
                 case CounterState.Refused:
@@ -83,11 +86,26 @@ namespace PvzPrototype
             }
         }
 
+        void IssueToClient()
+        {
+            state = CounterState.Issued;
+            if (client == null)
+                return;
+
+            client.Issue();
+            if (client.IsAnomaly && shiftManager != null)
+                shiftManager.RegisterWrongOrder();
+        }
+
         public void Refuse()
         {
             state = CounterState.Refused;
-            if (client != null)
-                client.Refuse();
+            if (client == null)
+                return;
+
+            client.Refuse();
+            if (!client.IsAnomaly && shiftManager != null)
+                shiftManager.RegisterWrongOrder();
         }
     }
 }

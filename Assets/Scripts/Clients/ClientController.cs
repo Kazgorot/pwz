@@ -18,11 +18,18 @@ namespace PvzPrototype
         [SerializeField] Transform exitPoint;
         [SerializeField] float moveSpeed = 2f;
         [SerializeField] float waitDuration = 8f;
+        [SerializeField] bool isAnomaly;
 
         ClientState state = ClientState.Approaching;
         float waitTimer;
 
         public ClientState State => state;
+
+        public bool IsAnomaly
+        {
+            get => isAnomaly;
+            set => isAnomaly = value;
+        }
 
         public Transform CounterPoint
         {

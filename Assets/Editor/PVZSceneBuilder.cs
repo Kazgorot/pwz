@@ -12,6 +12,8 @@ namespace PvzPrototype.Editor
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             GameObject root = new GameObject("PVZ Blockout");
+            GameObject shiftObject = new GameObject("Shift Manager");
+            ShiftManager shiftManager = shiftObject.AddComponent<ShiftManager>();
 
             CreateCube(root.transform, "Entry Floor", new Vector3(-8f, 0f, 0f), new Vector3(2f, 0.2f, 8f), new Color(0.08f, 0.1f, 0.14f));
             CreateCube(root.transform, "Counter Floor", new Vector3(-4f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.85f, 0.85f, 0.85f));
@@ -26,6 +28,7 @@ namespace PvzPrototype.Editor
 
             GameObject counter = CreateCube(root.transform, "Order Counter", new Vector3(-4f, 0.75f, 0f), new Vector3(2f, 1.5f, 1f), Color.white);
             OrderCounter counterComponent = counter.AddComponent<OrderCounter>();
+            counterComponent.Shift = shiftManager;
 
             GameObject counterPoint = new GameObject("Counter Point");
             counterPoint.transform.SetParent(root.transform, false);
@@ -41,6 +44,7 @@ namespace PvzPrototype.Editor
             ClientController normalClientController = normalClient.AddComponent<ClientController>();
             normalClientController.CounterPoint = counterPoint.transform;
             normalClientController.ExitPoint = exitPoint.transform;
+            normalClientController.IsAnomaly = false;
             counterComponent.Client = normalClientController;
 
             GameObject anomalyClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -49,6 +53,7 @@ namespace PvzPrototype.Editor
             ClientController anomalyClientController = anomalyClient.AddComponent<ClientController>();
             anomalyClientController.CounterPoint = counterPoint.transform;
             anomalyClientController.ExitPoint = exitPoint.transform;
+            anomalyClientController.IsAnomaly = true;
             AnomalyController anomaly = anomalyClient.AddComponent<AnomalyController>();
             anomaly.Client = anomalyClientController;
             anomaly.Kind = AnomalyController.AnomalyKind.Stalker;
@@ -83,8 +88,6 @@ namespace PvzPrototype.Editor
             cam.AddComponent<Camera>();
             cam.AddComponent<AudioListener>();
             firstPerson.CameraTransform = cam.transform;
-
-            new GameObject("Shift Manager").AddComponent<ShiftManager>();
 
             GameObject lightObject = new GameObject("Directional Light");
             Light light = lightObject.AddComponent<Light>();
