@@ -59,7 +59,12 @@ namespace PvzPrototype.Editor
             anomaly.Kind = AnomalyController.AnomalyKind.Stalker;
 
             GameObject monitor = CreateCube(root.transform, "Camera Station", new Vector3(0f, 1.2f, -2f), new Vector3(1.5f, 1f, 0.2f), new Color(0.05f, 0.08f, 0.12f));
-            monitor.AddComponent<CameraStation>();
+            CameraStation cameraStation = monitor.AddComponent<CameraStation>();
+            SecurityCamera entryCamera = CreateSecurityCamera(root.transform, "Entry Security Camera", new Vector3(-8f, 2.5f, -3.5f), new Vector3(30f, 0f, 0f), "Вход");
+            SecurityCamera warehouseCamera = CreateSecurityCamera(root.transform, "Warehouse Security Camera", new Vector3(8f, 2.5f, -3.5f), new Vector3(30f, 0f, 0f), "Склад");
+            SecurityCamera parkingCamera = CreateSecurityCamera(root.transform, "Parking Security Camera", new Vector3(-8f, 2.5f, 3.5f), new Vector3(30f, 180f, 0f), "Парковка");
+            cameraStation.SecurityCameras = new[] { entryCamera, warehouseCamera, parkingCamera };
+            cameraStation.MonitorRenderer = monitor.GetComponent<Renderer>();
 
             GameObject cabin = CreateCube(root.transform, "Fitting Cabin", new Vector3(3f, 1.5f, -2f), new Vector3(0.8f, 3f, 1.5f), new Color(0.1f, 0.05f, 0.1f));
             cabin.AddComponent<FittingRoom>();
@@ -98,6 +103,18 @@ namespace PvzPrototype.Editor
             Directory.CreateDirectory("Assets/Scenes");
             EditorSceneManager.SaveScene(scene, "Assets/Scenes/PVZBlockout.unity");
             Debug.Log("PVZ blockout scene saved to Assets/Scenes/PVZBlockout.unity");
+        }
+
+        static SecurityCamera CreateSecurityCamera(Transform parent, string name, Vector3 position, Vector3 rotation, string cameraName)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = position;
+            go.transform.rotation = Quaternion.Euler(rotation);
+            go.AddComponent<Camera>();
+            SecurityCamera securityCamera = go.AddComponent<SecurityCamera>();
+            securityCamera.CameraName = cameraName;
+            return securityCamera;
         }
 
         static GameObject CreateCube(Transform parent, string name, Vector3 position, Vector3 scale, Color color)
