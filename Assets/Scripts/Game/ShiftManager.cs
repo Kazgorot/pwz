@@ -1,0 +1,45 @@
+using System;
+using UnityEngine;
+
+namespace PvzPrototype
+{
+    public class ShiftManager : MonoBehaviour
+    {
+        [SerializeField] float shiftDurationSeconds = 900f;
+
+        float timeLeft;
+        bool finished;
+
+        void Awake()
+        {
+            timeLeft = shiftDurationSeconds;
+        }
+
+        void Update()
+        {
+            if (finished)
+                return;
+
+            timeLeft -= Time.deltaTime;
+            if (timeLeft <= 0f)
+            {
+                timeLeft = 0f;
+                finished = true;
+            }
+        }
+
+        void OnGUI()
+        {
+            GUIStyle style = new GUIStyle(GUI.skin.label);
+            style.fontSize = 24;
+            style.normal.textColor = Color.white;
+
+            TimeSpan remaining = TimeSpan.FromSeconds(Mathf.CeilToInt(timeLeft));
+            string time = string.Format("{0:00}:{1:00}", (int)remaining.TotalMinutes, remaining.Seconds);
+            GUI.Label(new Rect(Screen.width - 260f, 20f, 240f, 40f), time, style);
+
+            if (finished)
+                GUI.Label(new Rect(Screen.width / 2f - 200f, Screen.height / 2f - 30f, 400f, 60f), "Смена завершена", style);
+        }
+    }
+}
