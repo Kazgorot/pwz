@@ -12,6 +12,7 @@ namespace PvzPrototype.Editor
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             GameObject root = new GameObject("PVZ Blockout");
+
             GameObject shiftObject = new GameObject("Shift Manager");
             ShiftManager shiftManager = shiftObject.AddComponent<ShiftManager>();
 
@@ -24,16 +25,30 @@ namespace PvzPrototype.Editor
             shiftManager.FootstepsSource = shiftFootsteps;
             shiftManager.JumpscareClip = jumpscareClip;
 
-            CreateCube(root.transform, "Entry Floor", new Vector3(-8f, 0f, 0f), new Vector3(2f, 0.2f, 8f), new Color(0.08f, 0.1f, 0.14f));
-            CreateCube(root.transform, "Counter Floor", new Vector3(-4f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.85f, 0.85f, 0.85f));
-            CreateCube(root.transform, "Office Floor", new Vector3(0f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.14f, 0.17f, 0.23f));
-            CreateCube(root.transform, "Fitting Floor", new Vector3(4f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.23f, 0.12f, 0.23f));
-            CreateCube(root.transform, "Warehouse Floor", new Vector3(9f, 0f, 0f), new Vector3(6f, 0.2f, 8f), new Color(0.14f, 0.16f, 0.2f));
+            Texture2D floorTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/floor_tiles.png");
+            Texture2D wallTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/wall_paint.png");
+            Texture2D ceilingTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/ceiling_tiles.png");
+            Texture2D accentTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/accent_wall.png");
 
-            Color wallColor = new Color(0.27f, 0.31f, 0.4f);
-            CreateCube(root.transform, "Left Wall", new Vector3(-9.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 8f), wallColor);
-            CreateCube(root.transform, "Right Wall", new Vector3(12.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 8f), wallColor);
-            CreateCube(root.transform, "Back Wall", new Vector3(1.5f, 1.5f, -4.1f), new Vector3(21.2f, 3f, 0.2f), wallColor);
+            Material floorMaterial = CreateMaterial(floorTexture, new Color(0.55f, 0.55f, 0.55f));
+            Material wallMaterial = CreateMaterial(wallTexture, new Color(0.85f, 0.83f, 0.8f));
+            Material ceilingMaterial = CreateMaterial(ceilingTexture, new Color(0.95f, 0.95f, 0.95f));
+            Material accentMaterial = CreateMaterial(accentTexture, new Color(0.65f, 0.3f, 0.6f));
+
+            CreateCube(root.transform, "Floor", new Vector3(2.5f, 0f, 0f), new Vector3(23f, 0.2f, 12f), floorMaterial);
+            CreateCube(root.transform, "Ceiling", new Vector3(2.5f, 3.6f, 0f), new Vector3(23f, 0.2f, 12f), ceilingMaterial);
+
+            CreateCube(root.transform, "Left Wall", new Vector3(-9.1f, 1.75f, 0f), new Vector3(0.2f, 3.5f, 12f), wallMaterial);
+            CreateCube(root.transform, "Right Wall", new Vector3(14.1f, 1.75f, 0f), new Vector3(0.2f, 3.5f, 12f), wallMaterial);
+            CreateCube(root.transform, "Back Wall", new Vector3(2.5f, 1.75f, -6.1f), new Vector3(23f, 3.5f, 0.2f), wallMaterial);
+            CreateCube(root.transform, "Front Wall", new Vector3(4f, 1.75f, 6.1f), new Vector3(20f, 3.5f, 0.2f), wallMaterial);
+
+            CreatePartition(root.transform, "Partition Entry Counter", -6f, wallMaterial);
+            CreatePartition(root.transform, "Partition Counter Office", -2f, wallMaterial);
+            CreatePartition(root.transform, "Partition Office Fitting", 2f, wallMaterial);
+            CreatePartition(root.transform, "Partition Fitting Warehouse", 6f, wallMaterial);
+
+            CreateCube(root.transform, "Accent Wall", new Vector3(4f, 1.75f, -5.9f), new Vector3(4f, 3.5f, 0.1f), accentMaterial);
 
             GameObject counter = CreateCube(root.transform, "Order Counter", new Vector3(-4f, 0.75f, 0f), new Vector3(2f, 1.5f, 1f), Color.white);
             OrderCounter counterComponent = counter.AddComponent<OrderCounter>();
@@ -47,17 +62,13 @@ namespace PvzPrototype.Editor
             exitPoint.transform.SetParent(root.transform, false);
             exitPoint.transform.position = new Vector3(-8f, 0f, 3f);
 
-            GameObject normalClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            normalClient.name = "Normal Client";
-            normalClient.transform.position = new Vector3(-8f, 1f, 0f);
+            GameObject normalClient = CreateClient("Normal Client", new Vector3(-8f, 1f, 0f));
             ClientController normalClientController = normalClient.AddComponent<ClientController>();
             normalClientController.CounterPoint = counterPoint.transform;
             normalClientController.ExitPoint = exitPoint.transform;
             normalClientController.IsAnomaly = false;
 
-            GameObject anomalyClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            anomalyClient.name = "Anomaly Client";
-            anomalyClient.transform.position = new Vector3(-8f, 1f, 2f);
+            GameObject anomalyClient = CreateClient("Anomaly Client", new Vector3(-8f, 1f, 2f));
             ClientController anomalyClientController = anomalyClient.AddComponent<ClientController>();
             anomalyClientController.CounterPoint = counterPoint.transform;
             anomalyClientController.ExitPoint = exitPoint.transform;
@@ -65,15 +76,11 @@ namespace PvzPrototype.Editor
             AnomalyController anomaly = anomalyClient.AddComponent<AnomalyController>();
             anomaly.Client = anomalyClientController;
 
-            GameObject secondFigure = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            secondFigure.name = "Second Figure";
-            secondFigure.transform.position = new Vector3(-6f, 1f, 0f);
+            GameObject secondFigure = CreateClient("Second Figure", new Vector3(-6f, 1f, 0f));
             secondFigure.SetActive(false);
             anomaly.SecondFigure = secondFigure;
 
-            GameObject duplicateClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            duplicateClient.name = "Duplicate Client";
-            duplicateClient.transform.position = new Vector3(-7f, 1f, 0f);
+            GameObject duplicateClient = CreateClient("Duplicate Client", new Vector3(-7f, 1f, 0f));
             duplicateClient.SetActive(false);
             anomaly.DuplicateClient = duplicateClient;
 
@@ -172,16 +179,46 @@ namespace PvzPrototype.Editor
             Debug.Log("PVZ blockout scene saved to Assets/Scenes/PVZBlockout.unity");
         }
 
-        static SecurityCamera CreateSecurityCamera(Transform parent, string name, Vector3 position, Vector3 rotation, string cameraName)
+        static void CreatePartition(Transform parent, string name, float x, Material material)
         {
-            GameObject go = new GameObject(name);
+            CreateCube(parent, name + " Back", new Vector3(x, 1.75f, -3.5f), new Vector3(0.2f, 3.5f, 5f), material);
+            CreateCube(parent, name + " Front", new Vector3(x, 1.75f, 3.5f), new Vector3(0.2f, 3.5f, 5f), material);
+        }
+
+        static Material CreateMaterial(Texture2D texture, Color fallbackColor)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null)
+                shader = Shader.Find("Standard");
+            if (shader == null)
+                return null;
+
+            Material material = new Material(shader);
+            if (texture != null)
+            {
+                material.mainTexture = texture;
+                material.mainTextureScale = new Vector2(4f, 4f);
+            }
+            else
+            {
+                material.color = fallbackColor;
+            }
+            return material;
+        }
+
+        static GameObject CreateCube(Transform parent, string name, Vector3 position, Vector3 scale, Material material)
+        {
+            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
             go.transform.SetParent(parent, false);
-            go.transform.position = position;
-            go.transform.rotation = Quaternion.Euler(rotation);
-            go.AddComponent<Camera>();
-            SecurityCamera securityCamera = go.AddComponent<SecurityCamera>();
-            securityCamera.CameraName = cameraName;
-            return securityCamera;
+            go.transform.localPosition = position;
+            go.transform.localScale = scale;
+
+            Renderer renderer = go.GetComponent<Renderer>();
+            if (renderer != null && material != null)
+                renderer.material = material;
+
+            return go;
         }
 
         static GameObject CreateCube(Transform parent, string name, Vector3 position, Vector3 scale, Color color)
@@ -197,6 +234,37 @@ namespace PvzPrototype.Editor
                 renderer.material.color = color;
 
             return go;
+        }
+
+        static GameObject CreateClient(string name, Vector3 position)
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/HumanBlockout.prefab");
+            GameObject go;
+            if (prefab != null)
+            {
+                go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+                go.name = name;
+                go.transform.position = position;
+            }
+            else
+            {
+                go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                go.name = name;
+                go.transform.position = position;
+            }
+            return go;
+        }
+
+        static SecurityCamera CreateSecurityCamera(Transform parent, string name, Vector3 position, Vector3 rotation, string cameraName)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = position;
+            go.transform.rotation = Quaternion.Euler(rotation);
+            go.AddComponent<Camera>();
+            SecurityCamera securityCamera = go.AddComponent<SecurityCamera>();
+            securityCamera.CameraName = cameraName;
+            return securityCamera;
         }
     }
 }

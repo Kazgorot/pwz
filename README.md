@@ -21,7 +21,8 @@
 
 ## Blockout сцена
 
-В Unity выбери `PVZ > Build Blockout Scene`. Editor-скрипт создаст `Assets/Scenes/PVZBlockout.unity` с помещениями, игроком, интерактивными зонами, обычным и аномальным клиентом.
+Сначала в Unity выбери `PVZ > Create Human Blockout Prefab`, затем `PVZ > Build Blockout Scene`.
+Editor-скрипты создадут `Assets/Prefabs/HumanBlockout.prefab` и `Assets/Scenes/PVZBlockout.unity` с расширенными комнатами, полом, стенами, потолком, текстурами, игроком, зонами и клиентами.
 
 ## Аномалии
 
