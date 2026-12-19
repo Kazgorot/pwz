@@ -64,6 +64,7 @@ namespace PvzPrototype
         [SerializeField] GameObject secondFigure;
         [SerializeField] GameObject duplicateClient;
         [SerializeField] Light roomLight;
+        [SerializeField] float roomLightIntensity = 1f;
         [SerializeField] AudioSource footstepsSource;
         [SerializeField] AudioClip jumpscareClip;
 
@@ -97,6 +98,12 @@ namespace PvzPrototype
         {
             get => roomLight;
             set => roomLight = value;
+        }
+
+        public float RoomLightIntensity
+        {
+            get => roomLightIntensity;
+            set => roomLightIntensity = value;
         }
 
         public AudioSource FootstepsSource
@@ -366,7 +373,7 @@ namespace PvzPrototype
         void ToggleLights(bool on)
         {
             if (roomLight != null)
-                roomLight.intensity = on ? 1f : 0f;
+                roomLight.intensity = on ? roomLightIntensity : 0f;
         }
 
         void PlayFootsteps()

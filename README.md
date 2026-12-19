@@ -24,6 +24,15 @@
 Сначала в Unity выбери `PVZ > Create Human Blockout Prefab`, затем `PVZ > Build Blockout Scene`.
 Editor-скрипты создадут `Assets/Prefabs/HumanBlockout.prefab` и `Assets/Scenes/PVZBlockout.unity` с расширенными комнатами, полом, стенами, потолком, текстурами, игроком, зонами и клиентами.
 
+## Свет и атмосфера
+
+- Сцена собирается в ночном освещении: тёплый свет офиса и стойки выдачи с мягкими тенями, приглушённый холодный свет склада с мерцанием (`FlickerLight`), слабый синий «лунный» directional light, тёмный фон у всех камер и экспоненциальный туман.
+- Интенсивность офисного света хранится в `AnomalyController.RoomLightIntensity`, чтобы аномалии с отключением света корректно его выключали и возвращали.
+- `PVZ > Create Monster Blockout Prefab` создаёт тёмную фигуру со светящимися красными глазами (`Assets/Prefabs/MonsterBlockout.prefab`).
+- Вторая фигура аномалии использует модель монстра `Assets/Models/ScaryMonsterCreature.glb` (CC0, источник и импорт — в `Assets/Models/README.md`); если модель не импортирована, используется обычный клиент.
+- `PVZ > Build Window Scare Scene` соберёт демо-сцену `Assets/Scenes/WindowScare.unity` по референсу: тёмная комната, тёплый свет на стойке и подоконнике, белая рама окна, снаружи темнота и монстр с красным свечением глаз. Для монстра нужен импорт glTF (пакет glTFast), иначе используется блок-аут-заглушка или сцена собирается без монстра.
+- После изменения кода освещения пересоздайте сцену через `PVZ > Build Blockout Scene` и обновите превью в `docs/previews`.
+
 ## Аномалии
 
 `AnomalyController` содержит все 50 типов из `TZ.md`. Тип выбирается полем `kind` в inspector или в `PVZSceneBuilder`.

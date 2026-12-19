@@ -76,7 +76,7 @@ namespace PvzPrototype.Editor
             AnomalyController anomaly = anomalyClient.AddComponent<AnomalyController>();
             anomaly.Client = anomalyClientController;
 
-            GameObject secondFigure = CreateClient("Second Figure", new Vector3(-6f, 1f, 0f));
+            GameObject secondFigure = CreateClient("Second Figure", new Vector3(-6f, 1f, 0f), "Assets/Models/ScaryMonsterCreature.glb");
             secondFigure.SetActive(false);
             anomaly.SecondFigure = secondFigure;
 
@@ -84,13 +84,38 @@ namespace PvzPrototype.Editor
             duplicateClient.SetActive(false);
             anomaly.DuplicateClient = duplicateClient;
 
-            GameObject roomLightObject = new GameObject("Room Light");
+            GameObject roomLightObject = new GameObject("Office Light");
             roomLightObject.transform.SetParent(root.transform, false);
             Light roomLight = roomLightObject.AddComponent<Light>();
             roomLight.type = LightType.Point;
-            roomLight.intensity = 1f;
-            roomLightObject.transform.position = new Vector3(0f, 3f, 0f);
+            roomLight.color = new Color(1f, 0.85f, 0.65f);
+            roomLight.intensity = 1.4f;
+            roomLight.range = 10f;
+            roomLight.shadows = LightShadows.Soft;
+            roomLightObject.transform.position = new Vector3(0f, 3.2f, 0f);
             anomaly.RoomLight = roomLight;
+            anomaly.RoomLightIntensity = 1.4f;
+
+            GameObject counterLightObject = new GameObject("Counter Light");
+            counterLightObject.transform.SetParent(root.transform, false);
+            Light counterLight = counterLightObject.AddComponent<Light>();
+            counterLight.type = LightType.Point;
+            counterLight.color = new Color(1f, 0.8f, 0.55f);
+            counterLight.intensity = 1.6f;
+            counterLight.range = 8f;
+            counterLight.shadows = LightShadows.Soft;
+            counterLightObject.transform.position = new Vector3(-4f, 3.2f, 1f);
+
+            GameObject warehouseLightObject = new GameObject("Warehouse Light");
+            warehouseLightObject.transform.SetParent(root.transform, false);
+            Light warehouseLight = warehouseLightObject.AddComponent<Light>();
+            warehouseLight.type = LightType.Point;
+            warehouseLight.color = new Color(0.55f, 0.65f, 0.9f);
+            warehouseLight.intensity = 0.35f;
+            warehouseLight.range = 9f;
+            warehouseLightObject.transform.position = new Vector3(9f, 3.2f, 0f);
+            FlickerLight warehouseFlicker = warehouseLightObject.AddComponent<FlickerLight>();
+            warehouseFlicker.TargetLight = warehouseLight;
 
             AudioSource anomalyFootsteps = anomalyClient.AddComponent<AudioSource>();
             anomalyFootsteps.clip = footstepsClip;
@@ -143,7 +168,9 @@ namespace PvzPrototype.Editor
             cam.tag = "MainCamera";
             cam.transform.SetParent(player.transform, false);
             cam.transform.localPosition = new Vector3(0f, 1.6f, 0f);
-            cam.AddComponent<Camera>();
+            Camera mainCamera = cam.AddComponent<Camera>();
+            mainCamera.clearFlags = CameraClearFlags.SolidColor;
+            mainCamera.backgroundColor = new Color(0.01f, 0.012f, 0.02f);
             cam.AddComponent<AudioListener>();
             AudioSource ambience = cam.AddComponent<AudioSource>();
             ambience.clip = ambienceClip;
@@ -168,11 +195,21 @@ namespace PvzPrototype.Editor
             hidingSpotComponent.FirstPerson = firstPerson;
             hidingSpotComponent.PlayerInteraction = playerInteraction;
 
-            GameObject lightObject = new GameObject("Directional Light");
-            Light light = lightObject.AddComponent<Light>();
-            light.type = LightType.Directional;
-            light.intensity = 0.7f;
-            lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            GameObject moonObject = new GameObject("Moon Light");
+            moonObject.transform.SetParent(root.transform, false);
+            Light moon = moonObject.AddComponent<Light>();
+            moon.type = LightType.Directional;
+            moon.color = new Color(0.35f, 0.45f, 0.7f);
+            moon.intensity = 0.08f;
+            moonObject.transform.rotation = Quaternion.Euler(60f, -30f, 0f);
+
+            RenderSettings.ambientLight = new Color(0.04f, 0.05f, 0.09f);
+            RenderSettings.ambientIntensity = 0.4f;
+            RenderSettings.fog = true;
+            RenderSettings.fogColor = new Color(0.02f, 0.025f, 0.04f);
+            RenderSettings.fogMode = FogMode.Exponential;
+            RenderSettings.fogDensity = 0.015f;
+            QualitySettings.shadows = ShadowQuality.All;
 
             Directory.CreateDirectory("Assets/Scenes");
             EditorSceneManager.SaveScene(scene, "Assets/Scenes/PVZBlockout.unity");
@@ -236,9 +273,11 @@ namespace PvzPrototype.Editor
             return go;
         }
 
-        static GameObject CreateClient(string name, Vector3 position)
+        static GameObject CreateClient(string name, Vector3 position, string prefabPath = "Assets/Prefabs/HumanBlockout.prefab")
         {
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/HumanBlockout.prefab");
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (prefab == null && prefabPath != "Assets/Prefabs/HumanBlockout.prefab")
+                prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/HumanBlockout.prefab");
             GameObject go;
             if (prefab != null)
             {
@@ -261,7 +300,9 @@ namespace PvzPrototype.Editor
             go.transform.SetParent(parent, false);
             go.transform.position = position;
             go.transform.rotation = Quaternion.Euler(rotation);
-            go.AddComponent<Camera>();
+            Camera cameraComponent = go.AddComponent<Camera>();
+            cameraComponent.clearFlags = CameraClearFlags.SolidColor;
+            cameraComponent.backgroundColor = new Color(0.01f, 0.012f, 0.02f);
             SecurityCamera securityCamera = go.AddComponent<SecurityCamera>();
             securityCamera.CameraName = cameraName;
             return securityCamera;
