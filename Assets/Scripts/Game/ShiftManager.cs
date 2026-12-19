@@ -7,8 +7,30 @@ namespace PvzPrototype
     {
         [SerializeField] float shiftDurationSeconds = 900f;
 
+        public enum ShiftResult
+        {
+            None,
+            Won,
+            Lost
+        }
+
         float timeLeft;
         bool finished;
+        ShiftResult result = ShiftResult.None;
+
+        public ShiftResult Result => result;
+
+        public void Win()
+        {
+            result = ShiftResult.Won;
+            finished = true;
+        }
+
+        public void Lose()
+        {
+            result = ShiftResult.Lost;
+            finished = true;
+        }
 
         void Awake()
         {
@@ -39,7 +61,15 @@ namespace PvzPrototype
             GUI.Label(new Rect(Screen.width - 260f, 20f, 240f, 40f), time, style);
 
             if (finished)
-                GUI.Label(new Rect(Screen.width / 2f - 200f, Screen.height / 2f - 30f, 400f, 60f), "Смена завершена", style);
+            {
+                string resultText = "Смена завершена";
+                if (result == ShiftResult.Won)
+                    resultText = "Вы выжили";
+                else if (result == ShiftResult.Lost)
+                    resultText = "Вы проиграли";
+
+                GUI.Label(new Rect(Screen.width / 2f - 200f, Screen.height / 2f - 30f, 400f, 60f), resultText, style);
+            }
         }
     }
 }
