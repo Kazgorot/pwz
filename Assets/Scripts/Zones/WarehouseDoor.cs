@@ -20,6 +20,8 @@ namespace PvzPrototype
             set => doorVisual = value;
         }
 
+        public DoorState State => state;
+
         public override string Prompt
         {
             get

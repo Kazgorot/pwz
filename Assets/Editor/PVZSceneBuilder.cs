@@ -84,6 +84,12 @@ namespace PvzPrototype.Editor
             WarehouseDoor doorComponent = door.AddComponent<WarehouseDoor>();
             doorComponent.DoorVisual = door.transform;
 
+            MonsterDoorController monsterDoor = door.AddComponent<MonsterDoorController>();
+            monsterDoor.Door = doorComponent;
+            monsterDoor.Shift = shiftManager;
+            AudioSource footsteps = door.AddComponent<AudioSource>();
+            monsterDoor.FootstepsSource = footsteps;
+
             GameObject hidingSpot = CreateCube(root.transform, "Hiding Spot", new Vector3(10f, 1f, 2f), new Vector3(1f, 2f, 1f), new Color(0.1f, 0.12f, 0.16f));
             HidingSpot hidingSpotComponent = hidingSpot.AddComponent<HidingSpot>();
 
