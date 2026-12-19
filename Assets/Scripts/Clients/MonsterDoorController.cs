@@ -6,6 +6,7 @@ namespace PvzPrototype
     {
         [SerializeField] WarehouseDoor door;
         [SerializeField] ShiftManager shiftManager;
+        [SerializeField] HidingSpot hidingSpot;
         [SerializeField] AudioSource footstepsSource;
         [SerializeField] AudioClip jumpscareClip;
         [SerializeField] float startDelay = 10f;
@@ -25,6 +26,12 @@ namespace PvzPrototype
         {
             get => shiftManager;
             set => shiftManager = value;
+        }
+
+        public HidingSpot HidingSpot
+        {
+            get => hidingSpot;
+            set => hidingSpot = value;
         }
 
         public AudioSource FootstepsSource
@@ -56,7 +63,9 @@ namespace PvzPrototype
             if (timer < approachDuration)
                 return;
 
-            if (door.State == WarehouseDoor.DoorState.Locked)
+            bool safe = door.State == WarehouseDoor.DoorState.Locked &&
+                (hidingSpot == null || hidingSpot.IsHiding);
+            if (safe)
             {
                 resolved = true;
                 if (footstepsSource != null)

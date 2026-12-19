@@ -15,6 +15,15 @@ namespace PvzPrototype.Editor
             GameObject shiftObject = new GameObject("Shift Manager");
             ShiftManager shiftManager = shiftObject.AddComponent<ShiftManager>();
 
+            AudioClip footstepsClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/footsteps.wav");
+            AudioClip jumpscareClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/jumpscare.wav");
+            AudioClip ambienceClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/ambience.wav");
+            AudioSource shiftFootsteps = shiftObject.AddComponent<AudioSource>();
+            shiftFootsteps.clip = footstepsClip;
+            shiftFootsteps.playOnAwake = false;
+            shiftManager.FootstepsSource = shiftFootsteps;
+            shiftManager.JumpscareClip = jumpscareClip;
+
             CreateCube(root.transform, "Entry Floor", new Vector3(-8f, 0f, 0f), new Vector3(2f, 0.2f, 8f), new Color(0.08f, 0.1f, 0.14f));
             CreateCube(root.transform, "Counter Floor", new Vector3(-4f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.85f, 0.85f, 0.85f));
             CreateCube(root.transform, "Office Floor", new Vector3(0f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.14f, 0.17f, 0.23f));
@@ -45,7 +54,6 @@ namespace PvzPrototype.Editor
             normalClientController.CounterPoint = counterPoint.transform;
             normalClientController.ExitPoint = exitPoint.transform;
             normalClientController.IsAnomaly = false;
-            counterComponent.Client = normalClientController;
 
             GameObject anomalyClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             anomalyClient.name = "Anomaly Client";
@@ -78,8 +86,11 @@ namespace PvzPrototype.Editor
             anomaly.RoomLight = roomLight;
 
             AudioSource anomalyFootsteps = anomalyClient.AddComponent<AudioSource>();
+            anomalyFootsteps.clip = footstepsClip;
             anomaly.FootstepsSource = anomalyFootsteps;
+            anomaly.JumpscareClip = jumpscareClip;
             anomaly.Kind = AnomalyController.AnomalyKind.SecondFigure;
+            counterComponent.Clients = new[] { normalClientController, anomalyClientController };
 
             GameObject monitor = CreateCube(root.transform, "Camera Station", new Vector3(0f, 1.2f, -2f), new Vector3(1.5f, 1f, 0.2f), new Color(0.05f, 0.08f, 0.12f));
             CameraStation cameraStation = monitor.AddComponent<CameraStation>();
@@ -105,10 +116,13 @@ namespace PvzPrototype.Editor
             monsterDoor.Door = doorComponent;
             monsterDoor.Shift = shiftManager;
             AudioSource footsteps = door.AddComponent<AudioSource>();
+            footsteps.clip = footstepsClip;
             monsterDoor.FootstepsSource = footsteps;
+            monsterDoor.JumpscareClip = jumpscareClip;
 
             GameObject hidingSpot = CreateCube(root.transform, "Hiding Spot", new Vector3(10f, 1f, 2f), new Vector3(1f, 2f, 1f), new Color(0.1f, 0.12f, 0.16f));
             HidingSpot hidingSpotComponent = hidingSpot.AddComponent<HidingSpot>();
+            monsterDoor.HidingSpot = hidingSpotComponent;
 
             GameObject player = new GameObject("Player");
             player.transform.position = new Vector3(0f, 0.1f, 2f);
@@ -124,6 +138,10 @@ namespace PvzPrototype.Editor
             cam.transform.localPosition = new Vector3(0f, 1.6f, 0f);
             cam.AddComponent<Camera>();
             cam.AddComponent<AudioListener>();
+            AudioSource ambience = cam.AddComponent<AudioSource>();
+            ambience.clip = ambienceClip;
+            ambience.loop = true;
+            ambience.playOnAwake = true;
             firstPerson.CameraTransform = cam.transform;
 
             FittingRoom fittingRoom = cabin.GetComponent<FittingRoom>();
