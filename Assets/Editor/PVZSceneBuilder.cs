@@ -76,7 +76,7 @@ namespace PvzPrototype.Editor
             AnomalyController anomaly = anomalyClient.AddComponent<AnomalyController>();
             anomaly.Client = anomalyClientController;
 
-            GameObject secondFigure = CreateClient("Second Figure", new Vector3(-6f, 1f, 0f), "Assets/Prefabs/MonsterBlockout.prefab");
+            GameObject secondFigure = CreateClient("Second Figure", new Vector3(-6f, 1f, 0f), "Assets/Models/ScaryMonsterCreature.glb");
             secondFigure.SetActive(false);
             anomaly.SecondFigure = secondFigure;
 
