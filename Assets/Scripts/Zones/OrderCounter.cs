@@ -15,8 +15,15 @@ namespace PvzPrototype
 
         [SerializeField] CounterState state = CounterState.Waiting;
         [SerializeField] bool clothingOrder = true;
+        [SerializeField] ClientController client;
 
         public CounterState State => state;
+
+        public ClientController Client
+        {
+            get => client;
+            set => client = value;
+        }
 
         public override string Prompt
         {
@@ -47,12 +54,27 @@ namespace PvzPrototype
             {
                 case CounterState.Waiting:
                     state = CounterState.Inspecting;
+                    if (client != null)
+                        client.OpenPackage();
                     break;
                 case CounterState.Inspecting:
-                    state = clothingOrder ? CounterState.TryingOn : CounterState.Issued;
+                    if (clothingOrder)
+                    {
+                        state = CounterState.TryingOn;
+                        if (client != null)
+                            client.TryOn();
+                    }
+                    else
+                    {
+                        state = CounterState.Issued;
+                        if (client != null)
+                            client.Issue();
+                    }
                     break;
                 case CounterState.TryingOn:
                     state = CounterState.Issued;
+                    if (client != null)
+                        client.Issue();
                     break;
                 case CounterState.Issued:
                 case CounterState.Refused:
@@ -64,6 +86,8 @@ namespace PvzPrototype
         public void Refuse()
         {
             state = CounterState.Refused;
+            if (client != null)
+                client.Refuse();
         }
     }
 }

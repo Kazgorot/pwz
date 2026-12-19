@@ -21,7 +21,7 @@
 
 ## Blockout сцена
 
-В Unity выбери `PVZ > Build Blockout Scene`. Editor-скрипт создаст `Assets/Scenes/PVZBlockout.unity` с помещениями, игроком и интерактивными зонами.
+В Unity выбери `PVZ > Build Blockout Scene`. Editor-скрипт создаст `Assets/Scenes/PVZBlockout.unity` с помещениями, игроком, интерактивными зонами, обычным и аномальным клиентом.
 
 Unity в песочнице недоступен, поэтому код не компилировался и не запускался в редакторе.
 

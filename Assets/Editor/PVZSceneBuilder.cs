@@ -25,7 +25,33 @@ namespace PvzPrototype.Editor
             CreateCube(root.transform, "Back Wall", new Vector3(1.5f, 1.5f, -4.1f), new Vector3(21.2f, 3f, 0.2f), wallColor);
 
             GameObject counter = CreateCube(root.transform, "Order Counter", new Vector3(-4f, 0.75f, 0f), new Vector3(2f, 1.5f, 1f), Color.white);
-            counter.AddComponent<OrderCounter>();
+            OrderCounter counterComponent = counter.AddComponent<OrderCounter>();
+
+            GameObject counterPoint = new GameObject("Counter Point");
+            counterPoint.transform.SetParent(root.transform, false);
+            counterPoint.transform.position = new Vector3(-4f, 0f, 1.5f);
+
+            GameObject exitPoint = new GameObject("Exit Point");
+            exitPoint.transform.SetParent(root.transform, false);
+            exitPoint.transform.position = new Vector3(-8f, 0f, 3f);
+
+            GameObject normalClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            normalClient.name = "Normal Client";
+            normalClient.transform.position = new Vector3(-8f, 1f, 0f);
+            ClientController normalClientController = normalClient.AddComponent<ClientController>();
+            normalClientController.CounterPoint = counterPoint.transform;
+            normalClientController.ExitPoint = exitPoint.transform;
+            counterComponent.Client = normalClientController;
+
+            GameObject anomalyClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            anomalyClient.name = "Anomaly Client";
+            anomalyClient.transform.position = new Vector3(-8f, 1f, 2f);
+            ClientController anomalyClientController = anomalyClient.AddComponent<ClientController>();
+            anomalyClientController.CounterPoint = counterPoint.transform;
+            anomalyClientController.ExitPoint = exitPoint.transform;
+            AnomalyController anomaly = anomalyClient.AddComponent<AnomalyController>();
+            anomaly.Client = anomalyClientController;
+            anomaly.Kind = AnomalyController.AnomalyKind.Stalker;
 
             GameObject monitor = CreateCube(root.transform, "Camera Station", new Vector3(0f, 1.2f, -2f), new Vector3(1.5f, 1f, 0.2f), new Color(0.05f, 0.08f, 0.12f));
             monitor.AddComponent<CameraStation>();
