@@ -54,9 +54,6 @@ namespace PvzPrototype
                 case ClientState.Waiting:
                 case ClientState.Inspecting:
                 case ClientState.TryingOn:
-                    waitTimer += Time.deltaTime;
-                    if (waitTimer >= waitDuration)
-                        state = ClientState.Leaving;
                     break;
                 case ClientState.Leaving:
                     if (MoveTowards(exitPoint))

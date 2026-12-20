@@ -25,7 +25,7 @@ namespace PvzPrototype.Editor
             shiftManager.JumpscareClip = jumpscareClip;
 
             Texture2D floorTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/floor_tiles.png");
-            Texture2D wallTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/wall_paint.png");
+            Texture2D wallTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/ceiling_tiles.png");
             Texture2D ceilingTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/ceiling_tiles.png");
             Texture2D accentTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/accent_wall.png");
 
@@ -38,7 +38,7 @@ namespace PvzPrototype.Editor
             CreateCube(root.transform, "Office Floor", new Vector3(-6f, 0f, -4.5f), new Vector3(8f, 0.2f, 5f), upperFloorMaterial);
             CreateCube(root.transform, "Upper Right Room Floor", new Vector3(4f, 0f, -4.5f), new Vector3(12f, 0.2f, 5f), upperFloorMaterial);
             CreateCube(root.transform, "Main Hall Floor", new Vector3(0f, 0f, 2.5f), new Vector3(20f, 0.2f, 9f), floorMaterial);
-            CreateCube(root.transform, "Ceiling", new Vector3(0f, 3.6f, 0f), new Vector3(20f, 0.2f, 14f), ceilingMaterial);
+            CreateCube(root.transform, "Ceiling", new Vector3(0f, 3.1f, 0f), new Vector3(20f, 0.2f, 14f), ceilingMaterial);
 
             CreateCube(root.transform, "Back Wall", new Vector3(0f, 1.5f, -7.1f), new Vector3(20.2f, 3f, 0.2f), wallMaterial);
             CreateCube(root.transform, "Left Wall", new Vector3(-10.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 14.2f), wallMaterial);
