@@ -66,10 +66,16 @@ namespace PvzPrototype
 
         void ApplyState()
         {
+            bool isOpen = state == DoorState.Open;
+
             if (doorVisual != null)
-                doorVisual.localRotation = state == DoorState.Open
+                doorVisual.localRotation = isOpen
                     ? Quaternion.Euler(0f, 90f, 0f)
                     : Quaternion.identity;
+
+            Collider doorCollider = GetComponent<Collider>();
+            if (doorCollider != null)
+                doorCollider.enabled = !isOpen;
         }
     }
 }
