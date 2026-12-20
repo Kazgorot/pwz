@@ -5,6 +5,7 @@
 - `TZ.md` — согласованное ТЗ.
 - `docs/layout-scheme.svg` — схема планировки по наброску.
 - `Assets/Scripts` — first-person контроллер и интерактивные зоны.
+- `Assets/Textures` — текстуры пола, стен, потолка и акцентной стены.
 - `Assets/Editor/PVZSceneBuilder.cs` — editor-скрипт blockout-сцены.
 
 ## Новая планировка blockout

@@ -24,39 +24,47 @@ namespace PvzPrototype.Editor
             shiftManager.FootstepsSource = shiftFootsteps;
             shiftManager.JumpscareClip = jumpscareClip;
 
-            Color wallColor = new Color(0.27f, 0.31f, 0.4f);
-            Color floorHall = new Color(0.85f, 0.85f, 0.85f);
-            Color floorUpper = new Color(0.14f, 0.17f, 0.23f);
+            Texture2D floorTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/floor_tiles.png");
+            Texture2D wallTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/wall_paint.png");
+            Texture2D ceilingTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/ceiling_tiles.png");
+            Texture2D accentTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/accent_wall.png");
 
-            CreateCube(root.transform, "Office Floor", new Vector3(-6f, 0f, -4.5f), new Vector3(8f, 0.2f, 5f), floorUpper);
-            CreateCube(root.transform, "Upper Right Room Floor", new Vector3(4f, 0f, -4.5f), new Vector3(12f, 0.2f, 5f), floorUpper);
-            CreateCube(root.transform, "Main Hall Floor", new Vector3(0f, 0f, 2.5f), new Vector3(20f, 0.2f, 9f), floorHall);
-            CreateCube(root.transform, "Ceiling", new Vector3(0f, 3.6f, 0f), new Vector3(20f, 0.2f, 14f), new Color(0.95f, 0.95f, 0.95f));
+            Material floorMaterial = CreateMaterial(floorTexture, new Color(0.55f, 0.55f, 0.55f));
+            Material wallMaterial = CreateMaterial(wallTexture, new Color(0.85f, 0.83f, 0.8f));
+            Material ceilingMaterial = CreateMaterial(ceilingTexture, new Color(0.95f, 0.95f, 0.95f));
+            Material accentMaterial = CreateMaterial(accentTexture, new Color(0.65f, 0.3f, 0.6f));
+            Material upperFloorMaterial = CreateMaterial(floorTexture, new Color(0.14f, 0.17f, 0.23f));
 
-            CreateCube(root.transform, "Back Wall", new Vector3(0f, 1.5f, -7.1f), new Vector3(20.2f, 3f, 0.2f), wallColor);
-            CreateCube(root.transform, "Left Wall", new Vector3(-10.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 14.2f), wallColor);
+            CreateCube(root.transform, "Office Floor", new Vector3(-6f, 0f, -4.5f), new Vector3(8f, 0.2f, 5f), upperFloorMaterial);
+            CreateCube(root.transform, "Upper Right Room Floor", new Vector3(4f, 0f, -4.5f), new Vector3(12f, 0.2f, 5f), upperFloorMaterial);
+            CreateCube(root.transform, "Main Hall Floor", new Vector3(0f, 0f, 2.5f), new Vector3(20f, 0.2f, 9f), floorMaterial);
+            CreateCube(root.transform, "Ceiling", new Vector3(0f, 3.6f, 0f), new Vector3(20f, 0.2f, 14f), ceilingMaterial);
 
-            CreateCube(root.transform, "Right Wall Back", new Vector3(10.1f, 1.5f, -3f), new Vector3(0.2f, 3f, 8f), wallColor);
-            CreateCube(root.transform, "Right Wall Front", new Vector3(10.1f, 1.5f, 5f), new Vector3(0.2f, 3f, 4f), wallColor);
+            CreateCube(root.transform, "Back Wall", new Vector3(0f, 1.5f, -7.1f), new Vector3(20.2f, 3f, 0.2f), wallMaterial);
+            CreateCube(root.transform, "Left Wall", new Vector3(-10.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 14.2f), wallMaterial);
+
+            CreateCube(root.transform, "Right Wall Back", new Vector3(10.1f, 1.5f, -3f), new Vector3(0.2f, 3f, 8f), wallMaterial);
+            CreateCube(root.transform, "Right Wall Front", new Vector3(10.1f, 1.5f, 5f), new Vector3(0.2f, 3f, 4f), wallMaterial);
             CreateWindow(root.transform, "Yard Window", new Vector3(10.1f, 1.5f, 2f), new Vector3(0.2f, 3f, 2f));
 
-            CreateCube(root.transform, "Front Wall Left", new Vector3(-7.5f, 1.5f, 7.1f), new Vector3(5f, 3f, 0.2f), wallColor);
-            CreateCube(root.transform, "Front Wall Middle", new Vector3(-0.5f, 1.5f, 7.1f), new Vector3(5f, 3f, 0.2f), wallColor);
-            CreateCube(root.transform, "Front Wall Right", new Vector3(7f, 1.5f, 7.1f), new Vector3(6f, 3f, 0.2f), wallColor);
+            CreateCube(root.transform, "Front Wall Left", new Vector3(-7.5f, 1.5f, 7.1f), new Vector3(5f, 3f, 0.2f), wallMaterial);
+            CreateCube(root.transform, "Front Wall Middle", new Vector3(-0.5f, 1.5f, 7.1f), new Vector3(5f, 3f, 0.2f), wallMaterial);
+            CreateCube(root.transform, "Front Wall Right", new Vector3(7f, 1.5f, 7.1f), new Vector3(6f, 3f, 0.2f), wallMaterial);
             CreateWindow(root.transform, "Parking Window", new Vector3(-4f, 1.5f, 7.1f), new Vector3(2f, 3f, 0.2f));
             CreateOpenDoor(root.transform, "Entry Door", new Vector3(3f, 1.5f, 7.1f), new Vector3(2f, 3f, 0.2f));
 
-            CreateCube(root.transform, "Partition Left", new Vector3(-8.5f, 1.5f, -2f), new Vector3(3f, 3f, 0.2f), wallColor);
-            CreateCube(root.transform, "Partition Middle", new Vector3(0f, 1.5f, -2f), new Vector3(10f, 3f, 0.2f), wallColor);
-            CreateCube(root.transform, "Partition Right", new Vector3(8.5f, 1.5f, -2f), new Vector3(3f, 3f, 0.2f), wallColor);
+            CreateCube(root.transform, "Partition Left", new Vector3(-8.5f, 1.5f, -2f), new Vector3(3f, 3f, 0.2f), wallMaterial);
+            CreateCube(root.transform, "Partition Middle", new Vector3(0f, 1.5f, -2f), new Vector3(10f, 3f, 0.2f), wallMaterial);
+            CreateCube(root.transform, "Accent Wall", new Vector3(2f, 1.5f, -1.9f), new Vector3(4f, 3f, 0.1f), accentMaterial);
+            CreateCube(root.transform, "Partition Right", new Vector3(8.5f, 1.5f, -2f), new Vector3(3f, 3f, 0.2f), wallMaterial);
             GameObject officeDoor = CreateCube(root.transform, "Office Hall Door", new Vector3(-6f, 1.5f, -2f), new Vector3(2f, 3f, 0.2f), new Color(0.4f, 0.4f, 0.4f));
             WarehouseDoor officeDoorComponent = officeDoor.AddComponent<WarehouseDoor>();
             officeDoorComponent.DoorVisual = officeDoor.transform;
             officeDoorComponent.Interact();
             CreateOpenDoor(root.transform, "Upper Right Hall Door", new Vector3(6f, 1.5f, -2f), new Vector3(2f, 3f, 0.2f));
 
-            CreateCube(root.transform, "Office Partition Back", new Vector3(-2f, 1.5f, -6.5f), new Vector3(0.2f, 3f, 1f), wallColor);
-            CreateCube(root.transform, "Office Partition Front", new Vector3(-2f, 1.5f, -3f), new Vector3(0.2f, 3f, 2f), wallColor);
+            CreateCube(root.transform, "Office Partition Back", new Vector3(-2f, 1.5f, -6.5f), new Vector3(0.2f, 3f, 1f), wallMaterial);
+            CreateCube(root.transform, "Office Partition Front", new Vector3(-2f, 1.5f, -3f), new Vector3(0.2f, 3f, 2f), wallMaterial);
 
             GameObject door = CreateCube(root.transform, "Warehouse Door", new Vector3(-2f, 1.5f, -5f), new Vector3(0.2f, 3f, 2f), new Color(0.08f, 0.1f, 0.14f));
             WarehouseDoor doorComponent = door.AddComponent<WarehouseDoor>();
@@ -197,6 +205,40 @@ namespace PvzPrototype.Editor
             SecurityCamera securityCamera = go.AddComponent<SecurityCamera>();
             securityCamera.CameraName = cameraName;
             return securityCamera;
+        }
+
+        static Material CreateMaterial(Texture2D texture, Color fallbackColor)
+        {
+            Shader shader = Shader.Find("Standard");
+            Material material = new Material(shader);
+
+            if (texture != null)
+            {
+                texture.wrapMode = TextureWrapMode.Repeat;
+                material.mainTexture = texture;
+                material.mainTextureScale = new Vector2(4f, 4f);
+            }
+            else
+            {
+                material.color = fallbackColor;
+            }
+
+            return material;
+        }
+
+        static GameObject CreateCube(Transform parent, string name, Vector3 position, Vector3 scale, Material material)
+        {
+            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = position;
+            go.transform.localScale = scale;
+
+            Renderer renderer = go.GetComponent<Renderer>();
+            if (renderer != null)
+                renderer.material = material;
+
+            return go;
         }
 
         static GameObject CreateCube(Transform parent, string name, Vector3 position, Vector3 scale, Color color)
