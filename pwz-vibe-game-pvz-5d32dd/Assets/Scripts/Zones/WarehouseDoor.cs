@@ -14,7 +14,6 @@ namespace PvzPrototype
         [SerializeField] DoorState state = DoorState.Closed;
         [SerializeField] Transform doorVisual;
         [SerializeField] OrderCounter counter;
-        [SerializeField] HidingSpot hidingSpot;
 
         public Transform DoorVisual
         {
@@ -26,12 +25,6 @@ namespace PvzPrototype
         {
             get => counter;
             set => counter = value;
-        }
-
-        public HidingSpot HidingSpot
-        {
-            get => hidingSpot;
-            set => hidingSpot = value;
         }
 
         public DoorState State => state;
@@ -47,9 +40,7 @@ namespace PvzPrototype
                     case DoorState.Open:
                         return "E — закрыть дверь | L — запереть";
                     case DoorState.Locked:
-                        return hidingSpot != null
-                            ? "E — спрятаться | L — открыть замок"
-                            : "E — открыть замок";
+                        return "E — открыть замок";
                     default:
                         return "E — взаимодействовать";
                 }
@@ -67,11 +58,6 @@ namespace PvzPrototype
                     state = DoorState.Closed;
                     break;
                 case DoorState.Locked:
-                    if (hidingSpot != null)
-                    {
-                        hidingSpot.Interact();
-                        return;
-                    }
                     state = DoorState.Closed;
                     break;
             }

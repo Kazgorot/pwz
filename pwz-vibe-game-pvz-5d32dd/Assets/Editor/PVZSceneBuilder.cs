@@ -148,7 +148,6 @@ namespace PvzPrototype.Editor
             HidingSpot hidingSpotComponent = hidingSpot.AddComponent<HidingSpot>();
             monsterDoor.HidingSpot = hidingSpotComponent;
             doorComponent.Counter = counterComponent;
-            doorComponent.HidingSpot = hidingSpotComponent;
 
             GameObject player = new GameObject("Player");
             player.transform.position = new Vector3(0f, 0.1f, 4f);
