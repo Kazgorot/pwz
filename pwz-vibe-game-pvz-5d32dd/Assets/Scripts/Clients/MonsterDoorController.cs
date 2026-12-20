@@ -88,20 +88,6 @@ namespace PvzPrototype
             resolved = true;
         }
 
-        void OnGUI()
-        {
-            if (!attackStarted || resolved)
-                return;
-
-            GUIStyle style = new GUIStyle(GUI.skin.label);
-            style.fontSize = 24;
-            style.normal.textColor = Color.white;
-
-            float remaining = Mathf.Max(0f, approachDuration - timer);
-            GUI.Label(new Rect(Screen.width / 2f - 300f, Screen.height / 2f - 80f, 600f, 50f), "Монстр у двери! Закрой дверь (E)", style);
-            GUI.Label(new Rect(Screen.width / 2f - 300f, Screen.height / 2f - 30f, 600f, 50f), "Осталось: " + remaining.ToString("0.0") + " с", style);
-        }
-
         public void StartAttack()
         {
             if (attackStarted || resolved)
