@@ -21,7 +21,7 @@
 1. Создай проект Unity 2022.3 LTS (3D).
 2. Добавь папку `Assets` из этого архива в проект.
 3. В Unity выбери `PVZ > Build Blockout Scene`.
-4. Editor-скрипт создаст `Assets/Scenes/PVZBlockout.unity` с новой планировкой, игроком, клиентами и интерактивными зонами.
+4. Editor-скрипт создаст новый файл `Assets/Scenes/PVZBlockoutNew.unity` с новой планировкой, игроком, клиентами и интерактивными зонами. Старый `PVZBlockout.unity` не перезаписывается.
 5. Добавь сцену в Build Settings.
 
 ## Аномалии

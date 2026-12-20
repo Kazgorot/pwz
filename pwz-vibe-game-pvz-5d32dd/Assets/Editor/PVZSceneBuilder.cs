@@ -188,8 +188,8 @@ namespace PvzPrototype.Editor
             lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
 
             Directory.CreateDirectory("Assets/Scenes");
-            EditorSceneManager.SaveScene(scene, "Assets/Scenes/PVZBlockout.unity");
-            Debug.Log("PVZ blockout scene saved to Assets/Scenes/PVZBlockout.unity");
+            EditorSceneManager.SaveScene(scene, "Assets/Scenes/PVZBlockoutNew.unity");
+            Debug.Log("PVZ blockout scene saved to Assets/Scenes/PVZBlockoutNew.unity");
         }
 
         static SecurityCamera CreateSecurityCamera(Transform parent, string name, Vector3 position, Vector3 rotation, string cameraName)
