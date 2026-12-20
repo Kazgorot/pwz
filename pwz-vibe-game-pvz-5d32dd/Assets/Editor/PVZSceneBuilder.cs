@@ -151,6 +151,7 @@ namespace PvzPrototype.Editor
             character.center = new Vector3(0f, 1f, 0f);
             FirstPersonController firstPerson = player.AddComponent<FirstPersonController>();
             PlayerInteraction playerInteraction = player.AddComponent<PlayerInteraction>();
+            monsterDoor.Player = player.transform;
 
             GameObject cam = new GameObject("Main Camera");
             cam.tag = "MainCamera";

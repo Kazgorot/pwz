@@ -9,8 +9,9 @@ namespace PvzPrototype
         [SerializeField] HidingSpot hidingSpot;
         [SerializeField] AudioSource footstepsSource;
         [SerializeField] AudioClip jumpscareClip;
-        [SerializeField] float startDelay = 10f;
-        [SerializeField] float approachDuration = 3f;
+        [SerializeField] Transform player;
+        [SerializeField] float triggerDistance = 4f;
+        [SerializeField] float approachDuration = 5f;
 
         float timer;
         bool attackStarted;
@@ -46,6 +47,12 @@ namespace PvzPrototype
             set => jumpscareClip = value;
         }
 
+        public Transform Player
+        {
+            get => player;
+            set => player = value;
+        }
+
         void Update()
         {
             if (resolved || shiftManager == null || door == null)
@@ -53,8 +60,7 @@ namespace PvzPrototype
 
             if (!attackStarted)
             {
-                timer += Time.deltaTime;
-                if (timer >= startDelay)
+                if (player != null && Vector3.Distance(player.position, door.transform.position) <= triggerDistance)
                     StartAttack();
                 return;
             }
