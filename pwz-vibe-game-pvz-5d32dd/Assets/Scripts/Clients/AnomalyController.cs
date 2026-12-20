@@ -138,7 +138,7 @@ namespace PvzPrototype
                     RotateClient(180f);
                     break;
                 case AnomalyKind.TooClose:
-                    MoveClient(new Vector3(-4f, 1f, 1.5f));
+                    MoveClient(new Vector3(2f, 1f, 3f));
                     break;
                 case AnomalyKind.NoReaction:
                     FreezeClient(true);
@@ -150,7 +150,7 @@ namespace PvzPrototype
                     PlayFootsteps();
                     break;
                 case AnomalyKind.AskToHide:
-                    MoveClient(new Vector3(10f, 1f, 2f));
+                    MoveClient(new Vector3(7f, 1f, -5f));
                     break;
                 case AnomalyKind.AskToRefuse:
                     RefuseClient();
@@ -201,16 +201,16 @@ namespace PvzPrototype
                     ScaleClient(1.8f);
                     break;
                 case AnomalyKind.DifferentShadow:
-                    MoveSecondFigure(new Vector3(-6f, 1f, 0f));
+                    MoveSecondFigure(new Vector3(-4f, 1f, 4f));
                     break;
                 case AnomalyKind.NoReflection:
                     HideClient();
                     break;
                 case AnomalyKind.DelayedReflection:
-                    MoveClient(new Vector3(-4f, 1f, 1.5f));
+                    MoveClient(new Vector3(2f, 1f, 3f));
                     break;
                 case AnomalyKind.ShadowWrongDirection:
-                    MoveSecondFigure(new Vector3(-6f, 1f, 2f));
+                    MoveSecondFigure(new Vector3(-4f, 1f, 5f));
                     break;
                 case AnomalyKind.TwoShadows:
                     ShowDuplicate();
@@ -219,7 +219,7 @@ namespace PvzPrototype
                     ShowSecondFigure();
                     break;
                 case AnomalyKind.FigureOnlyOnCamera:
-                    MoveSecondFigure(new Vector3(8f, 1f, -3f));
+                    MoveSecondFigure(new Vector3(8f, 1f, -6f));
                     break;
                 case AnomalyKind.ClientOnlyOnCamera:
                     HideClient(); ShowSecondFigure();
@@ -231,13 +231,13 @@ namespace PvzPrototype
                     RotateClient(90f);
                     break;
                 case AnomalyKind.FollowsClient:
-                    MoveSecondFigure(new Vector3(-8f, 1f, 0f));
+                    MoveSecondFigure(new Vector3(4f, 1f, 5f));
                     break;
                 case AnomalyKind.FigureOnParking:
-                    MoveSecondFigure(new Vector3(-8f, 1f, 3f));
+                    MoveSecondFigure(new Vector3(-4f, 1f, 8f));
                     break;
                 case AnomalyKind.ClientBehindPlayer:
-                    MoveClient(new Vector3(0f, 1f, 3f));
+                    MoveClient(new Vector3(0f, 1f, 5f));
                     break;
                 case AnomalyKind.ClientVoiceAtDoor:
                     PlayFootsteps();
@@ -255,13 +255,13 @@ namespace PvzPrototype
                     PlayFootsteps();
                     break;
                 case AnomalyKind.DoorOpensInside:
-                    MoveSecondFigure(new Vector3(11f, 1.5f, 3f));
+                    MoveSecondFigure(new Vector3(-1f, 1f, -5f));
                     break;
                 case AnomalyKind.LockOpensItself:
                     ShowSecondFigure();
                     break;
                 case AnomalyKind.FigureBehindShelf:
-                    MoveSecondFigure(new Vector3(8f, 1f, 0f));
+                    MoveSecondFigure(new Vector3(8f, 1f, -4f));
                     break;
                 case AnomalyKind.VoiceFromPackage:
                     PlayJumpscare();
