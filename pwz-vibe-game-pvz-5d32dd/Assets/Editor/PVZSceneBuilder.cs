@@ -132,8 +132,18 @@ namespace PvzPrototype.Editor
             roomLightObject.transform.SetParent(root.transform, false);
             Light roomLight = roomLightObject.AddComponent<Light>();
             roomLight.type = LightType.Point;
-            roomLight.intensity = 1f;
+            roomLight.color = new Color(0.65f, 0.3f, 0.6f);
+            roomLight.intensity = 0.8f;
+            roomLight.range = 8f;
             roomLightObject.transform.position = new Vector3(-6f, 3f, -5f);
+
+            GameObject hallLightObject = new GameObject("Hall Light");
+            hallLightObject.transform.SetParent(root.transform, false);
+            Light hallLight = hallLightObject.AddComponent<Light>();
+            hallLight.type = LightType.Point;
+            hallLight.intensity = 0.5f;
+            hallLight.range = 10f;
+            hallLightObject.transform.position = new Vector3(0f, 3f, 2f);
             anomaly.RoomLight = roomLight;
 
             AudioSource anomalyFootsteps = anomalyClient.AddComponent<AudioSource>();
@@ -187,7 +197,7 @@ namespace PvzPrototype.Editor
             GameObject lightObject = new GameObject("Directional Light");
             Light light = lightObject.AddComponent<Light>();
             light.type = LightType.Directional;
-            light.intensity = 0.7f;
+            light.intensity = 0.3f;
             lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
 
             Directory.CreateDirectory("Assets/Scenes");
@@ -209,7 +219,12 @@ namespace PvzPrototype.Editor
 
         static Material CreateMaterial(Texture2D texture, Color fallbackColor)
         {
-            Shader shader = Shader.Find("Standard");
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null)
+                shader = Shader.Find("HDRP/Lit");
+            if (shader == null)
+                shader = Shader.Find("Standard");
+
             Material material = new Material(shader);
 
             if (texture != null)
@@ -236,7 +251,19 @@ namespace PvzPrototype.Editor
 
             Renderer renderer = go.GetComponent<Renderer>();
             if (renderer != null)
-                renderer.material = material;
+            {
+                Material instance = new Material(renderer.material);
+                if (material.mainTexture != null)
+                {
+                    instance.mainTexture = material.mainTexture;
+                    instance.mainTextureScale = material.mainTextureScale;
+                }
+                else
+                {
+                    instance.color = material.color;
+                }
+                renderer.material = instance;
+            }
 
             return go;
         }
