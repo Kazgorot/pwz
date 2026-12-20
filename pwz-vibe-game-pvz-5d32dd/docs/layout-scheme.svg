@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+  <defs>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#d62828"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #17202a; }
+      .subtitle { font: 20px Arial, sans-serif; fill: #5d6d7e; }
+      .room { font: 700 23px Arial, sans-serif; fill: #17202a; }
+      .label { font: 19px Arial, sans-serif; fill: #17202a; }
+      .small { font: 17px Arial, sans-serif; fill: #17202a; }
+      .white { font: 700 17px Arial, sans-serif; fill: #ffffff; }
+      .red-label { font: 700 18px Arial, sans-serif; fill: #d62828; }
+      .wall { stroke: #17202a; stroke-width: 6; fill: none; }
+      .door { fill: #7f8c8d; stroke: #17202a; stroke-width: 3; }
+      .window { fill: #35c4e8; stroke: #17202a; stroke-width: 3; }
+      .fitting { fill: #2f3b8f; stroke: #17202a; stroke-width: 3; }
+      .counter { fill: #f4b6c2; stroke: #17202a; stroke-width: 3; }
+      .monitor { fill: #f4d03f; stroke: #17202a; stroke-width: 3; }
+      .accent { stroke: #d62828; stroke-width: 25; fill: none; }
+      .entry { stroke: #d62828; stroke-width: 6; fill: none; marker-end: url(#arrow-red); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1000" fill="#ffffff"/>
+  <text x="40" y="60" class="title">ПВЗ — планировка по наброску</text>
+  <text x="40" y="95" class="subtitle">Схема с обозначениями; верхняя правая комната и красная полоса не опознаны</text>
+
+  <!-- Outer walls and internal partitions -->
+  <rect x="300" y="170" width="600" height="650" fill="#fafafa" stroke="#17202a" stroke-width="6"/>
+  <line x1="300" y1="400" x2="900" y2="400" class="wall"/>
+  <line x1="550" y1="170" x2="550" y2="400" class="wall"/>
+
+  <!-- Upper left: office -->
+  <text x="330" y="215" class="room">ОФИС</text>
+  <text x="330" y="243" class="label">с камерами</text>
+  <rect x="300" y="270" width="25" height="90" class="monitor"/>
+  <text x="340" y="305" class="label">Монитор камер</text>
+  <rect x="540" y="265" width="20" height="70" class="door"/>
+  <rect x="380" y="390" width="90" height="20" class="door"/>
+
+  <!-- Upper right: unidentified -->
+  <text x="590" y="215" class="room">Верхняя правая комната</text>
+  <text x="590" y="243" class="label">назначение не уточнено</text>
+  <path d="M575 195 H875 V375" class="accent"/>
+  <text x="590" y="320" class="small">Красная Г-образная полоса</text>
+  <text x="590" y="345" class="small">не опознана</text>
+
+  <!-- Main hall -->
+  <text x="330" y="440" class="room">ОСНОВНОЙ ЗАЛ</text>
+
+  <!-- Fitting rooms -->
+  <rect x="320" y="480" width="150" height="65" class="fitting"/>
+  <rect x="320" y="565" width="150" height="65" class="fitting"/>
+  <rect x="320" y="650" width="150" height="65" class="fitting"/>
+  <text x="335" y="518" class="white">Примерочная 1</text>
+  <text x="335" y="603" class="white">Примерочная 2</text>
+  <text x="335" y="688" class="white">Примерочная 3</text>
+  <line x1="540" y1="510" x2="485" y2="510" class="entry"/>
+  <text x="495" y="480" class="red-label">вход в примерочную</text>
+
+  <!-- Counter and scale person -->
+  <rect x="580" y="500" width="220" height="60" class="counter"/>
+  <text x="600" y="525" class="label">Стойка выдачи</text>
+  <text x="600" y="550" class="label">заказов</text>
+  <circle cx="690" cy="450" r="11" fill="#d62828"/>
+  <text x="715" y="456" class="label">человек (масштаб)</text>
+
+  <!-- Windows and entrances -->
+  <rect x="430" y="810" width="110" height="20" class="window"/>
+  <text x="340" y="860" class="label">окно → парковка</text>
+  <rect x="600" y="810" width="90" height="20" class="door"/>
+  <line x1="645" y1="900" x2="645" y2="845" class="entry"/>
+  <text x="670" y="885" class="red-label">вход в помещение</text>
+  <rect x="890" y="540" width="20" height="110" class="window"/>
+  <text x="930" y="580" class="label">окно →</text>
+  <text x="930" y="607" class="label">внутренний двор</text>
+
+  <!-- Legend -->
+  <text x="980" y="180" class="room">Обозначения</text>
+  <rect x="980" y="215" width="28" height="20" class="door"/>
+  <text x="1020" y="232" class="label">Двери</text>
+  <rect x="980" y="255" width="28" height="20" class="window"/>
+  <text x="1020" y="272" class="label">Окна</text>
+  <line x1="980" y1="310" x2="1010" y2="310" class="entry"/>
+  <text x="1020" y="317" class="label">Входы</text>
+  <circle cx="995" cy="350" r="10" fill="#d62828"/>
+  <text x="1020" y="357" class="label">Человек для масштаба</text>
+  <rect x="980" y="390" width="28" height="20" class="fitting"/>
+  <text x="1020" y="407" class="label">Примерочные</text>
+  <rect x="980" y="430" width="28" height="20" class="counter"/>
+  <text x="1020" y="447" class="label">Стойка выдачи</text>
+  <rect x="980" y="470" width="28" height="20" class="monitor"/>
+  <text x="1020" y="487" class="label">Монитор камер</text>
+  <path d="M980 520 H1010 V550" class="accent"/>
+  <text x="1020" y="540" class="label">Не опознано</text>
+
+  <text x="40" y="970" class="subtitle">Схема отражает набросок планировки, а не финальный рендер.</text>
+</svg>
