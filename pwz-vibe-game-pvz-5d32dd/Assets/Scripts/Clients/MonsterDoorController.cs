@@ -10,7 +10,7 @@ namespace PvzPrototype
         [SerializeField] AudioSource footstepsSource;
         [SerializeField] AudioClip jumpscareClip;
         [SerializeField] Transform player;
-        [SerializeField] float triggerDistance = 4f;
+        [SerializeField] float triggerDistance = 5f;
         [SerializeField] float approachDuration = 5f;
 
         float timer;
@@ -53,6 +53,16 @@ namespace PvzPrototype
             set => player = value;
         }
 
+        void Start()
+        {
+            if (player != null)
+                return;
+
+            GameObject playerObject = GameObject.Find("Player");
+            if (playerObject != null)
+                player = playerObject.transform;
+        }
+
         void Update()
         {
             if (resolved || shiftManager == null || door == null)
@@ -84,6 +94,20 @@ namespace PvzPrototype
 
             shiftManager.Lose();
             resolved = true;
+        }
+
+        void OnGUI()
+        {
+            if (!attackStarted || resolved)
+                return;
+
+            GUIStyle style = new GUIStyle(GUI.skin.label);
+            style.fontSize = 24;
+            style.normal.textColor = Color.white;
+
+            float remaining = Mathf.Max(0f, approachDuration - timer);
+            GUI.Label(new Rect(Screen.width / 2f - 300f, Screen.height / 2f - 80f, 600f, 50f), "Монстр у двери! Запри дверь (L) и спрячься (E)", style);
+            GUI.Label(new Rect(Screen.width / 2f - 300f, Screen.height / 2f - 30f, 600f, 50f), "Осталось: " + remaining.ToString("0.0") + " с", style);
         }
 
         public void StartAttack()
