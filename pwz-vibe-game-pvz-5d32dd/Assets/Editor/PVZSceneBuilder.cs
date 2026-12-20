@@ -144,9 +144,6 @@ namespace PvzPrototype.Editor
             for (int i = 0; i < 2; i++)
                 CreateCube(root.transform, "Shelf " + i, new Vector3(9f, 0.75f, -6f + i * 2f), new Vector3(0.8f, 1.5f, 2f), new Color(0.23f, 0.26f, 0.32f));
 
-            GameObject hidingSpot = CreateCube(root.transform, "Hiding Spot", new Vector3(8f, 1f, -5f), new Vector3(1f, 2f, 1f), new Color(0.1f, 0.12f, 0.16f));
-            HidingSpot hidingSpotComponent = hidingSpot.AddComponent<HidingSpot>();
-            monsterDoor.HidingSpot = hidingSpotComponent;
             doorComponent.Counter = counterComponent;
 
             GameObject player = new GameObject("Player");
@@ -178,14 +175,6 @@ namespace PvzPrototype.Editor
             fittingRoom.PeekPoint = peekPoint.transform;
             fittingRoom.FirstPerson = firstPerson;
             fittingRoom.PlayerInteraction = playerInteraction;
-
-            GameObject hidePoint = new GameObject("Hide Point");
-            hidePoint.transform.SetParent(root.transform, false);
-            hidePoint.transform.position = new Vector3(8f, 1.6f, -5f);
-            hidePoint.transform.rotation = Quaternion.Euler(0f, -90f, 0f);
-            hidingSpotComponent.HidePoint = hidePoint.transform;
-            hidingSpotComponent.FirstPerson = firstPerson;
-            hidingSpotComponent.PlayerInteraction = playerInteraction;
 
             GameObject lightObject = new GameObject("Directional Light");
             Light light = lightObject.AddComponent<Light>();

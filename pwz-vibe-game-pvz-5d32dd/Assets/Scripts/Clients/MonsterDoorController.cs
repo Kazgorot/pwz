@@ -6,7 +6,6 @@ namespace PvzPrototype
     {
         [SerializeField] WarehouseDoor door;
         [SerializeField] ShiftManager shiftManager;
-        [SerializeField] HidingSpot hidingSpot;
         [SerializeField] AudioSource footstepsSource;
         [SerializeField] AudioClip jumpscareClip;
         [SerializeField] Transform player;
@@ -27,12 +26,6 @@ namespace PvzPrototype
         {
             get => shiftManager;
             set => shiftManager = value;
-        }
-
-        public HidingSpot HidingSpot
-        {
-            get => hidingSpot;
-            set => hidingSpot = value;
         }
 
         public AudioSource FootstepsSource
