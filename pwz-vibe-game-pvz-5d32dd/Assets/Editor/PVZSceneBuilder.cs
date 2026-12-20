@@ -49,7 +49,10 @@ namespace PvzPrototype.Editor
             CreateCube(root.transform, "Partition Left", new Vector3(-8.5f, 1.5f, -2f), new Vector3(3f, 3f, 0.2f), wallColor);
             CreateCube(root.transform, "Partition Middle", new Vector3(0f, 1.5f, -2f), new Vector3(10f, 3f, 0.2f), wallColor);
             CreateCube(root.transform, "Partition Right", new Vector3(8.5f, 1.5f, -2f), new Vector3(3f, 3f, 0.2f), wallColor);
-            CreateOpenDoor(root.transform, "Office Hall Door", new Vector3(-6f, 1.5f, -2f), new Vector3(2f, 3f, 0.2f));
+            GameObject officeDoor = CreateCube(root.transform, "Office Hall Door", new Vector3(-6f, 1.5f, -2f), new Vector3(2f, 3f, 0.2f), new Color(0.4f, 0.4f, 0.4f));
+            WarehouseDoor officeDoorComponent = officeDoor.AddComponent<WarehouseDoor>();
+            officeDoorComponent.DoorVisual = officeDoor.transform;
+            officeDoorComponent.Interact();
             CreateOpenDoor(root.transform, "Upper Right Hall Door", new Vector3(6f, 1.5f, -2f), new Vector3(2f, 3f, 0.2f));
 
             CreateCube(root.transform, "Office Partition Back", new Vector3(-2f, 1.5f, -6.5f), new Vector3(0.2f, 3f, 1f), wallColor);
@@ -131,6 +134,7 @@ namespace PvzPrototype.Editor
             anomaly.JumpscareClip = jumpscareClip;
             anomaly.Kind = AnomalyController.AnomalyKind.SecondFigure;
             counterComponent.Clients = new[] { normalClientController, anomalyClientController };
+            officeDoorComponent.Counter = counterComponent;
 
             GameObject cabin = CreateCube(root.transform, "Fitting Room 1", new Vector3(-9f, 1.5f, 0f), new Vector3(2f, 3f, 2f), new Color(0.1f, 0.05f, 0.1f));
             cabin.AddComponent<FittingRoom>();
@@ -143,6 +147,8 @@ namespace PvzPrototype.Editor
             GameObject hidingSpot = CreateCube(root.transform, "Hiding Spot", new Vector3(8f, 1f, -5f), new Vector3(1f, 2f, 1f), new Color(0.1f, 0.12f, 0.16f));
             HidingSpot hidingSpotComponent = hidingSpot.AddComponent<HidingSpot>();
             monsterDoor.HidingSpot = hidingSpotComponent;
+            doorComponent.Counter = counterComponent;
+            doorComponent.HidingSpot = hidingSpotComponent;
 
             GameObject player = new GameObject("Player");
             player.transform.position = new Vector3(0f, 0.1f, 4f);

@@ -13,11 +13,25 @@ namespace PvzPrototype
 
         [SerializeField] DoorState state = DoorState.Closed;
         [SerializeField] Transform doorVisual;
+        [SerializeField] OrderCounter counter;
+        [SerializeField] HidingSpot hidingSpot;
 
         public Transform DoorVisual
         {
             get => doorVisual;
             set => doorVisual = value;
+        }
+
+        public OrderCounter Counter
+        {
+            get => counter;
+            set => counter = value;
+        }
+
+        public HidingSpot HidingSpot
+        {
+            get => hidingSpot;
+            set => hidingSpot = value;
         }
 
         public DoorState State => state;
@@ -33,7 +47,9 @@ namespace PvzPrototype
                     case DoorState.Open:
                         return "E — закрыть дверь | L — запереть";
                     case DoorState.Locked:
-                        return "E — открыть замок";
+                        return hidingSpot != null
+                            ? "E — спрятаться | L — открыть замок"
+                            : "E — открыть замок";
                     default:
                         return "E — взаимодействовать";
                 }
@@ -51,6 +67,11 @@ namespace PvzPrototype
                     state = DoorState.Closed;
                     break;
                 case DoorState.Locked:
+                    if (hidingSpot != null)
+                    {
+                        hidingSpot.Interact();
+                        return;
+                    }
                     state = DoorState.Closed;
                     break;
             }
@@ -60,7 +81,22 @@ namespace PvzPrototype
 
         public void Lock()
         {
+            if (state == DoorState.Locked)
+                return;
+
             state = DoorState.Locked;
+            ApplyState();
+
+            if (counter != null)
+                counter.Refuse();
+        }
+
+        public void Unlock()
+        {
+            if (state != DoorState.Locked)
+                return;
+
+            state = DoorState.Closed;
             ApplyState();
         }
 

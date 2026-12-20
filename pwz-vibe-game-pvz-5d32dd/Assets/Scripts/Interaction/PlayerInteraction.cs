@@ -44,7 +44,12 @@ namespace PvzPrototype
 
             WarehouseDoor door = current as WarehouseDoor;
             if (door != null && Input.GetKeyDown(KeyCode.L))
-                door.Lock();
+            {
+                if (door.State == WarehouseDoor.DoorState.Locked)
+                    door.Unlock();
+                else
+                    door.Lock();
+            }
         }
 
         void OnGUI()

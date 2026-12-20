@@ -127,6 +127,9 @@ namespace PvzPrototype
 
         public void Refuse()
         {
+            if (state == CounterState.Refused)
+                return;
+
             state = CounterState.Refused;
             if (client == null)
                 return;
