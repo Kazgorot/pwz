@@ -41,6 +41,14 @@ namespace PvzPrototype
             set => clients = value;
         }
 
+        public void SetClient(ClientController newClient)
+        {
+            client = newClient;
+            clients = newClient != null ? new[] { newClient } : new ClientController[0];
+            clientIndex = 0;
+            state = CounterState.Waiting;
+        }
+
         void Start()
         {
             if (clients != null && clients.Length > 0)
@@ -52,17 +60,18 @@ namespace PvzPrototype
 
         void NextClient()
         {
-            if (clients == null || clients.Length == 0)
-                return;
-
-            clientIndex = (clientIndex + 1) % clients.Length;
-            client = clients[clientIndex];
+            client = null;
+            clients = new ClientController[0];
+            clientIndex = 0;
         }
 
         public override string Prompt
         {
             get
             {
+                if (client == null)
+                    return "Ожидание следующего клиента";
+
                 switch (state)
                 {
                     case CounterState.Waiting:
@@ -84,6 +93,16 @@ namespace PvzPrototype
 
         public override void Interact()
         {
+            if (client == null)
+            {
+                if (state == CounterState.Issued || state == CounterState.Refused)
+                {
+                    state = CounterState.Waiting;
+                    NextClient();
+                }
+                return;
+            }
+
             switch (state)
             {
                 case CounterState.Waiting:

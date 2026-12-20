@@ -98,35 +98,30 @@ namespace PvzPrototype.Editor
             exitPoint.transform.SetParent(root.transform, false);
             exitPoint.transform.position = new Vector3(3f, 0f, 6f);
 
-            GameObject normalClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            normalClient.name = "Normal Client";
-            normalClient.transform.position = new Vector3(3f, 1f, 6f);
-            ClientController normalClientController = normalClient.AddComponent<ClientController>();
-            normalClientController.CounterPoint = counterPoint.transform;
-            normalClientController.ExitPoint = exitPoint.transform;
-            normalClientController.IsAnomaly = false;
+            GameObject normalClientTemplate = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            normalClientTemplate.name = "Normal Client Template";
+            normalClientTemplate.transform.position = new Vector3(3f, 1f, 6f);
+            normalClientTemplate.AddComponent<ClientController>();
+            normalClientTemplate.SetActive(false);
 
-            GameObject anomalyClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            anomalyClient.name = "Anomaly Client";
-            anomalyClient.transform.position = new Vector3(5f, 1f, 6f);
-            ClientController anomalyClientController = anomalyClient.AddComponent<ClientController>();
-            anomalyClientController.CounterPoint = counterPoint.transform;
-            anomalyClientController.ExitPoint = exitPoint.transform;
-            anomalyClientController.IsAnomaly = true;
-            AnomalyController anomaly = anomalyClient.AddComponent<AnomalyController>();
-            anomaly.Client = anomalyClientController;
+            GameObject anomalyClientTemplate = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            anomalyClientTemplate.name = "Anomaly Client Template";
+            anomalyClientTemplate.transform.position = new Vector3(5f, 1f, 6f);
+            ClientController anomalyTemplateController = anomalyClientTemplate.AddComponent<ClientController>();
+            AnomalyController anomalyTemplate = anomalyClientTemplate.AddComponent<AnomalyController>();
+            anomalyTemplate.Client = anomalyTemplateController;
 
             GameObject secondFigure = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             secondFigure.name = "Second Figure";
             secondFigure.transform.position = new Vector3(-4f, 1f, 4f);
             secondFigure.SetActive(false);
-            anomaly.SecondFigure = secondFigure;
+            anomalyTemplate.SecondFigure = secondFigure;
 
             GameObject duplicateClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             duplicateClient.name = "Duplicate Client";
             duplicateClient.transform.position = new Vector3(-6f, 1f, 4f);
             duplicateClient.SetActive(false);
-            anomaly.DuplicateClient = duplicateClient;
+            anomalyTemplate.DuplicateClient = duplicateClient;
 
             GameObject roomLightObject = new GameObject("Room Light");
             roomLightObject.transform.SetParent(root.transform, false);
@@ -136,6 +131,7 @@ namespace PvzPrototype.Editor
             roomLight.intensity = 0.8f;
             roomLight.range = 8f;
             roomLightObject.transform.position = new Vector3(-6f, 3f, -5f);
+            anomalyTemplate.RoomLight = roomLight;
 
             GameObject hallLightObject = new GameObject("Hall Light");
             hallLightObject.transform.SetParent(root.transform, false);
@@ -144,14 +140,24 @@ namespace PvzPrototype.Editor
             hallLight.intensity = 0.5f;
             hallLight.range = 10f;
             hallLightObject.transform.position = new Vector3(0f, 3f, 2f);
-            anomaly.RoomLight = roomLight;
 
-            AudioSource anomalyFootsteps = anomalyClient.AddComponent<AudioSource>();
+            AudioSource anomalyFootsteps = anomalyClientTemplate.AddComponent<AudioSource>();
             anomalyFootsteps.clip = footstepsClip;
-            anomaly.FootstepsSource = anomalyFootsteps;
-            anomaly.JumpscareClip = jumpscareClip;
-            anomaly.Kind = AnomalyController.AnomalyKind.SecondFigure;
-            counterComponent.Clients = new[] { normalClientController, anomalyClientController };
+            anomalyTemplate.FootstepsSource = anomalyFootsteps;
+            anomalyTemplate.JumpscareClip = jumpscareClip;
+            anomalyTemplate.Kind = AnomalyController.AnomalyKind.SecondFigure;
+            anomalyClientTemplate.SetActive(false);
+
+            GameObject clientSpawnerObject = new GameObject("Client Spawner");
+            ClientSpawner clientSpawner = clientSpawnerObject.AddComponent<ClientSpawner>();
+            clientSpawner.NormalClientTemplate = normalClientTemplate;
+            clientSpawner.AnomalyClientTemplate = anomalyClientTemplate;
+            clientSpawner.OrderCounter = counterComponent;
+            clientSpawner.CounterPoint = counterPoint.transform;
+            clientSpawner.ExitPoint = exitPoint.transform;
+            clientSpawner.NormalSpawnPosition = new Vector3(3f, 1f, 6f);
+            clientSpawner.AnomalySpawnPosition = new Vector3(5f, 1f, 6f);
+
             officeDoorComponent.Counter = counterComponent;
 
             GameObject cabin = CreateCube(root.transform, "Fitting Room 1", new Vector3(-9f, 1.5f, 0f), new Vector3(2f, 3f, 2f), new Color(0.1f, 0.05f, 0.1f));
