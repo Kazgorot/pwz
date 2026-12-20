@@ -24,91 +24,38 @@ namespace PvzPrototype.Editor
             shiftManager.FootstepsSource = shiftFootsteps;
             shiftManager.JumpscareClip = jumpscareClip;
 
-            CreateCube(root.transform, "Entry Floor", new Vector3(-8f, 0f, 0f), new Vector3(2f, 0.2f, 8f), new Color(0.08f, 0.1f, 0.14f));
-            CreateCube(root.transform, "Counter Floor", new Vector3(-4f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.85f, 0.85f, 0.85f));
-            CreateCube(root.transform, "Office Floor", new Vector3(0f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.14f, 0.17f, 0.23f));
-            CreateCube(root.transform, "Fitting Floor", new Vector3(4f, 0f, 0f), new Vector3(3f, 0.2f, 8f), new Color(0.23f, 0.12f, 0.23f));
-            CreateCube(root.transform, "Warehouse Floor", new Vector3(9f, 0f, 0f), new Vector3(6f, 0.2f, 8f), new Color(0.14f, 0.16f, 0.2f));
-
             Color wallColor = new Color(0.27f, 0.31f, 0.4f);
-            CreateCube(root.transform, "Left Wall", new Vector3(-9.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 8f), wallColor);
-            CreateCube(root.transform, "Right Wall", new Vector3(12.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 8f), wallColor);
-            CreateCube(root.transform, "Back Wall", new Vector3(1.5f, 1.5f, -4.1f), new Vector3(21.2f, 3f, 0.2f), wallColor);
+            Color floorHall = new Color(0.85f, 0.85f, 0.85f);
+            Color floorUpper = new Color(0.14f, 0.17f, 0.23f);
 
-            GameObject counter = CreateCube(root.transform, "Order Counter", new Vector3(-4f, 0.75f, 0f), new Vector3(2f, 1.5f, 1f), Color.white);
-            OrderCounter counterComponent = counter.AddComponent<OrderCounter>();
-            counterComponent.Shift = shiftManager;
+            CreateCube(root.transform, "Office Floor", new Vector3(-6f, 0f, -4.5f), new Vector3(8f, 0.2f, 5f), floorUpper);
+            CreateCube(root.transform, "Upper Right Room Floor", new Vector3(4f, 0f, -4.5f), new Vector3(12f, 0.2f, 5f), floorUpper);
+            CreateCube(root.transform, "Main Hall Floor", new Vector3(0f, 0f, 2.5f), new Vector3(20f, 0.2f, 9f), floorHall);
+            CreateCube(root.transform, "Ceiling", new Vector3(0f, 3.6f, 0f), new Vector3(20f, 0.2f, 14f), new Color(0.95f, 0.95f, 0.95f));
 
-            GameObject counterPoint = new GameObject("Counter Point");
-            counterPoint.transform.SetParent(root.transform, false);
-            counterPoint.transform.position = new Vector3(-4f, 0f, 1.5f);
+            CreateCube(root.transform, "Back Wall", new Vector3(0f, 1.5f, -7.1f), new Vector3(20.2f, 3f, 0.2f), wallColor);
+            CreateCube(root.transform, "Left Wall", new Vector3(-10.1f, 1.5f, 0f), new Vector3(0.2f, 3f, 14.2f), wallColor);
 
-            GameObject exitPoint = new GameObject("Exit Point");
-            exitPoint.transform.SetParent(root.transform, false);
-            exitPoint.transform.position = new Vector3(-8f, 0f, 3f);
+            CreateCube(root.transform, "Right Wall Back", new Vector3(10.1f, 1.5f, -3f), new Vector3(0.2f, 3f, 8f), wallColor);
+            CreateCube(root.transform, "Right Wall Front", new Vector3(10.1f, 1.5f, 5f), new Vector3(0.2f, 3f, 4f), wallColor);
+            CreateWindow(root.transform, "Yard Window", new Vector3(10.1f, 1.5f, 2f), new Vector3(0.2f, 3f, 2f));
 
-            GameObject normalClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            normalClient.name = "Normal Client";
-            normalClient.transform.position = new Vector3(-8f, 1f, 0f);
-            ClientController normalClientController = normalClient.AddComponent<ClientController>();
-            normalClientController.CounterPoint = counterPoint.transform;
-            normalClientController.ExitPoint = exitPoint.transform;
-            normalClientController.IsAnomaly = false;
+            CreateCube(root.transform, "Front Wall Left", new Vector3(-7.5f, 1.5f, 7.1f), new Vector3(5f, 3f, 0.2f), wallColor);
+            CreateCube(root.transform, "Front Wall Middle", new Vector3(-0.5f, 1.5f, 7.1f), new Vector3(5f, 3f, 0.2f), wallColor);
+            CreateCube(root.transform, "Front Wall Right", new Vector3(7f, 1.5f, 7.1f), new Vector3(6f, 3f, 0.2f), wallColor);
+            CreateWindow(root.transform, "Parking Window", new Vector3(-4f, 1.5f, 7.1f), new Vector3(2f, 3f, 0.2f));
+            CreateOpenDoor(root.transform, "Entry Door", new Vector3(3f, 1.5f, 7.1f), new Vector3(2f, 3f, 0.2f));
 
-            GameObject anomalyClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            anomalyClient.name = "Anomaly Client";
-            anomalyClient.transform.position = new Vector3(-8f, 1f, 2f);
-            ClientController anomalyClientController = anomalyClient.AddComponent<ClientController>();
-            anomalyClientController.CounterPoint = counterPoint.transform;
-            anomalyClientController.ExitPoint = exitPoint.transform;
-            anomalyClientController.IsAnomaly = true;
-            AnomalyController anomaly = anomalyClient.AddComponent<AnomalyController>();
-            anomaly.Client = anomalyClientController;
+            CreateCube(root.transform, "Partition Left", new Vector3(-8.5f, 1.5f, -2f), new Vector3(3f, 3f, 0.2f), wallColor);
+            CreateCube(root.transform, "Partition Middle", new Vector3(0f, 1.5f, -2f), new Vector3(10f, 3f, 0.2f), wallColor);
+            CreateCube(root.transform, "Partition Right", new Vector3(8.5f, 1.5f, -2f), new Vector3(3f, 3f, 0.2f), wallColor);
+            CreateOpenDoor(root.transform, "Office Hall Door", new Vector3(-6f, 1.5f, -2f), new Vector3(2f, 3f, 0.2f));
+            CreateOpenDoor(root.transform, "Upper Right Hall Door", new Vector3(6f, 1.5f, -2f), new Vector3(2f, 3f, 0.2f));
 
-            GameObject secondFigure = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            secondFigure.name = "Second Figure";
-            secondFigure.transform.position = new Vector3(-6f, 1f, 0f);
-            secondFigure.SetActive(false);
-            anomaly.SecondFigure = secondFigure;
+            CreateCube(root.transform, "Office Partition Back", new Vector3(-2f, 1.5f, -6.5f), new Vector3(0.2f, 3f, 1f), wallColor);
+            CreateCube(root.transform, "Office Partition Front", new Vector3(-2f, 1.5f, -3f), new Vector3(0.2f, 3f, 2f), wallColor);
 
-            GameObject duplicateClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            duplicateClient.name = "Duplicate Client";
-            duplicateClient.transform.position = new Vector3(-7f, 1f, 0f);
-            duplicateClient.SetActive(false);
-            anomaly.DuplicateClient = duplicateClient;
-
-            GameObject roomLightObject = new GameObject("Room Light");
-            roomLightObject.transform.SetParent(root.transform, false);
-            Light roomLight = roomLightObject.AddComponent<Light>();
-            roomLight.type = LightType.Point;
-            roomLight.intensity = 1f;
-            roomLightObject.transform.position = new Vector3(0f, 3f, 0f);
-            anomaly.RoomLight = roomLight;
-
-            AudioSource anomalyFootsteps = anomalyClient.AddComponent<AudioSource>();
-            anomalyFootsteps.clip = footstepsClip;
-            anomaly.FootstepsSource = anomalyFootsteps;
-            anomaly.JumpscareClip = jumpscareClip;
-            anomaly.Kind = AnomalyController.AnomalyKind.SecondFigure;
-            counterComponent.Clients = new[] { normalClientController, anomalyClientController };
-
-            GameObject monitor = CreateCube(root.transform, "Camera Station", new Vector3(0f, 1.2f, -2f), new Vector3(1.5f, 1f, 0.2f), new Color(0.05f, 0.08f, 0.12f));
-            CameraStation cameraStation = monitor.AddComponent<CameraStation>();
-            SecurityCamera entryCamera = CreateSecurityCamera(root.transform, "Entry Security Camera", new Vector3(-8f, 2.5f, -3.5f), new Vector3(30f, 0f, 0f), "Вход");
-            SecurityCamera warehouseCamera = CreateSecurityCamera(root.transform, "Warehouse Security Camera", new Vector3(8f, 2.5f, -3.5f), new Vector3(30f, 0f, 0f), "Склад");
-            SecurityCamera parkingCamera = CreateSecurityCamera(root.transform, "Parking Security Camera", new Vector3(-8f, 2.5f, 3.5f), new Vector3(30f, 180f, 0f), "Парковка");
-            cameraStation.SecurityCameras = new[] { entryCamera, warehouseCamera, parkingCamera };
-            cameraStation.MonitorRenderer = monitor.GetComponent<Renderer>();
-
-            GameObject cabin = CreateCube(root.transform, "Fitting Cabin", new Vector3(3f, 1.5f, -2f), new Vector3(0.8f, 3f, 1.5f), new Color(0.1f, 0.05f, 0.1f));
-            cabin.AddComponent<FittingRoom>();
-            CreateCube(root.transform, "Fitting Cabin 2", new Vector3(4f, 1.5f, -2f), new Vector3(0.8f, 3f, 1.5f), new Color(0.1f, 0.05f, 0.1f));
-            CreateCube(root.transform, "Fitting Cabin 3", new Vector3(5f, 1.5f, -2f), new Vector3(0.8f, 3f, 1.5f), new Color(0.1f, 0.05f, 0.1f));
-
-            for (int i = 0; i < 3; i++)
-                CreateCube(root.transform, "Shelf " + i, new Vector3(8f, 0.75f, -2f + i * 2f), new Vector3(4f, 1.5f, 0.8f), new Color(0.23f, 0.26f, 0.32f));
-
-            GameObject door = CreateCube(root.transform, "Warehouse Door", new Vector3(11f, 1.5f, 3f), new Vector3(2f, 3f, 0.2f), new Color(0.08f, 0.1f, 0.14f));
+            GameObject door = CreateCube(root.transform, "Warehouse Door", new Vector3(-2f, 1.5f, -5f), new Vector3(0.2f, 3f, 2f), new Color(0.08f, 0.1f, 0.14f));
             WarehouseDoor doorComponent = door.AddComponent<WarehouseDoor>();
             doorComponent.DoorVisual = door.transform;
 
@@ -120,12 +67,85 @@ namespace PvzPrototype.Editor
             monsterDoor.FootstepsSource = footsteps;
             monsterDoor.JumpscareClip = jumpscareClip;
 
-            GameObject hidingSpot = CreateCube(root.transform, "Hiding Spot", new Vector3(10f, 1f, 2f), new Vector3(1f, 2f, 1f), new Color(0.1f, 0.12f, 0.16f));
+            GameObject monitor = CreateCube(root.transform, "Camera Station", new Vector3(-9.5f, 1.5f, -5f), new Vector3(0.2f, 1f, 1.5f), new Color(0.05f, 0.08f, 0.12f));
+            CameraStation cameraStation = monitor.AddComponent<CameraStation>();
+            SecurityCamera entryCamera = CreateSecurityCamera(root.transform, "Entry Security Camera", new Vector3(3f, 2.5f, 6.5f), new Vector3(30f, 180f, 0f), "Вход");
+            SecurityCamera warehouseCamera = CreateSecurityCamera(root.transform, "Warehouse Security Camera", new Vector3(8f, 2.5f, -6f), new Vector3(30f, 0f, 0f), "Склад");
+            SecurityCamera parkingCamera = CreateSecurityCamera(root.transform, "Parking Security Camera", new Vector3(-4f, 2.5f, 8f), new Vector3(30f, 0f, 0f), "Парковка");
+            cameraStation.SecurityCameras = new[] { entryCamera, warehouseCamera, parkingCamera };
+            cameraStation.MonitorRenderer = monitor.GetComponent<Renderer>();
+
+            GameObject counter = CreateCube(root.transform, "Order Counter", new Vector3(2f, 0.75f, 1.5f), new Vector3(4f, 1.5f, 1f), Color.white);
+            OrderCounter counterComponent = counter.AddComponent<OrderCounter>();
+            counterComponent.Shift = shiftManager;
+
+            GameObject counterPoint = new GameObject("Counter Point");
+            counterPoint.transform.SetParent(root.transform, false);
+            counterPoint.transform.position = new Vector3(2f, 0f, 3f);
+
+            GameObject exitPoint = new GameObject("Exit Point");
+            exitPoint.transform.SetParent(root.transform, false);
+            exitPoint.transform.position = new Vector3(3f, 0f, 6f);
+
+            GameObject normalClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            normalClient.name = "Normal Client";
+            normalClient.transform.position = new Vector3(3f, 1f, 6f);
+            ClientController normalClientController = normalClient.AddComponent<ClientController>();
+            normalClientController.CounterPoint = counterPoint.transform;
+            normalClientController.ExitPoint = exitPoint.transform;
+            normalClientController.IsAnomaly = false;
+
+            GameObject anomalyClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            anomalyClient.name = "Anomaly Client";
+            anomalyClient.transform.position = new Vector3(5f, 1f, 6f);
+            ClientController anomalyClientController = anomalyClient.AddComponent<ClientController>();
+            anomalyClientController.CounterPoint = counterPoint.transform;
+            anomalyClientController.ExitPoint = exitPoint.transform;
+            anomalyClientController.IsAnomaly = true;
+            AnomalyController anomaly = anomalyClient.AddComponent<AnomalyController>();
+            anomaly.Client = anomalyClientController;
+
+            GameObject secondFigure = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            secondFigure.name = "Second Figure";
+            secondFigure.transform.position = new Vector3(-4f, 1f, 4f);
+            secondFigure.SetActive(false);
+            anomaly.SecondFigure = secondFigure;
+
+            GameObject duplicateClient = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            duplicateClient.name = "Duplicate Client";
+            duplicateClient.transform.position = new Vector3(-6f, 1f, 4f);
+            duplicateClient.SetActive(false);
+            anomaly.DuplicateClient = duplicateClient;
+
+            GameObject roomLightObject = new GameObject("Room Light");
+            roomLightObject.transform.SetParent(root.transform, false);
+            Light roomLight = roomLightObject.AddComponent<Light>();
+            roomLight.type = LightType.Point;
+            roomLight.intensity = 1f;
+            roomLightObject.transform.position = new Vector3(-6f, 3f, -5f);
+            anomaly.RoomLight = roomLight;
+
+            AudioSource anomalyFootsteps = anomalyClient.AddComponent<AudioSource>();
+            anomalyFootsteps.clip = footstepsClip;
+            anomaly.FootstepsSource = anomalyFootsteps;
+            anomaly.JumpscareClip = jumpscareClip;
+            anomaly.Kind = AnomalyController.AnomalyKind.SecondFigure;
+            counterComponent.Clients = new[] { normalClientController, anomalyClientController };
+
+            GameObject cabin = CreateCube(root.transform, "Fitting Room 1", new Vector3(-9f, 1.5f, 0f), new Vector3(2f, 3f, 2f), new Color(0.1f, 0.05f, 0.1f));
+            cabin.AddComponent<FittingRoom>();
+            CreateCube(root.transform, "Fitting Room 2", new Vector3(-9f, 1.5f, 2.5f), new Vector3(2f, 3f, 2f), new Color(0.1f, 0.05f, 0.1f));
+            CreateCube(root.transform, "Fitting Room 3", new Vector3(-9f, 1.5f, 5f), new Vector3(2f, 3f, 2f), new Color(0.1f, 0.05f, 0.1f));
+
+            for (int i = 0; i < 2; i++)
+                CreateCube(root.transform, "Shelf " + i, new Vector3(9f, 0.75f, -6f + i * 2f), new Vector3(0.8f, 1.5f, 2f), new Color(0.23f, 0.26f, 0.32f));
+
+            GameObject hidingSpot = CreateCube(root.transform, "Hiding Spot", new Vector3(8f, 1f, -5f), new Vector3(1f, 2f, 1f), new Color(0.1f, 0.12f, 0.16f));
             HidingSpot hidingSpotComponent = hidingSpot.AddComponent<HidingSpot>();
             monsterDoor.HidingSpot = hidingSpotComponent;
 
             GameObject player = new GameObject("Player");
-            player.transform.position = new Vector3(0f, 0.1f, 2f);
+            player.transform.position = new Vector3(0f, 0.1f, 4f);
             CharacterController character = player.AddComponent<CharacterController>();
             character.height = 2f;
             character.center = new Vector3(0f, 1f, 0f);
@@ -147,16 +167,16 @@ namespace PvzPrototype.Editor
             FittingRoom fittingRoom = cabin.GetComponent<FittingRoom>();
             GameObject peekPoint = new GameObject("Peek Point");
             peekPoint.transform.SetParent(root.transform, false);
-            peekPoint.transform.position = new Vector3(3f, 1.6f, -1f);
-            peekPoint.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+            peekPoint.transform.position = new Vector3(-8f, 1.6f, 0f);
+            peekPoint.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
             fittingRoom.PeekPoint = peekPoint.transform;
             fittingRoom.FirstPerson = firstPerson;
             fittingRoom.PlayerInteraction = playerInteraction;
 
             GameObject hidePoint = new GameObject("Hide Point");
             hidePoint.transform.SetParent(root.transform, false);
-            hidePoint.transform.position = new Vector3(10f, 1.6f, 2f);
-            hidePoint.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+            hidePoint.transform.position = new Vector3(8f, 1.6f, -5f);
+            hidePoint.transform.rotation = Quaternion.Euler(0f, -90f, 0f);
             hidingSpotComponent.HidePoint = hidePoint.transform;
             hidingSpotComponent.FirstPerson = firstPerson;
             hidingSpotComponent.PlayerInteraction = playerInteraction;
@@ -197,6 +217,23 @@ namespace PvzPrototype.Editor
                 renderer.material.color = color;
 
             return go;
+        }
+
+        static GameObject CreateOpenDoor(Transform parent, string name, Vector3 position, Vector3 scale)
+        {
+            GameObject door = CreateCube(parent, name, position, scale, new Color(0.4f, 0.4f, 0.4f));
+            door.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+
+            Collider doorCollider = door.GetComponent<Collider>();
+            if (doorCollider != null)
+                doorCollider.enabled = false;
+
+            return door;
+        }
+
+        static GameObject CreateWindow(Transform parent, string name, Vector3 position, Vector3 scale)
+        {
+            return CreateCube(parent, name, position, scale, new Color(0.2f, 0.6f, 0.8f));
         }
     }
 }
