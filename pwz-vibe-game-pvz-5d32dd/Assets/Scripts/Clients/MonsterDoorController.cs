@@ -79,20 +79,19 @@ namespace PvzPrototype
             if (timer < approachDuration)
                 return;
 
-            bool safe = door.State == WarehouseDoor.DoorState.Locked &&
-                (hidingSpot == null || hidingSpot.IsHiding);
-            if (safe)
+            bool doorClosed = door.State == WarehouseDoor.DoorState.Closed ||
+                door.State == WarehouseDoor.DoorState.Locked;
+
+            if (doorClosed)
             {
-                resolved = true;
                 if (footstepsSource != null)
                     footstepsSource.Stop();
-                return;
+            }
+            else if (jumpscareClip != null && footstepsSource != null)
+            {
+                footstepsSource.PlayOneShot(jumpscareClip);
             }
 
-            if (jumpscareClip != null && footstepsSource != null)
-                footstepsSource.PlayOneShot(jumpscareClip);
-
-            shiftManager.Lose();
             resolved = true;
         }
 
@@ -106,7 +105,7 @@ namespace PvzPrototype
             style.normal.textColor = Color.white;
 
             float remaining = Mathf.Max(0f, approachDuration - timer);
-            GUI.Label(new Rect(Screen.width / 2f - 300f, Screen.height / 2f - 80f, 600f, 50f), "Монстр у двери! Запри дверь (L) и спрячься (E)", style);
+            GUI.Label(new Rect(Screen.width / 2f - 300f, Screen.height / 2f - 80f, 600f, 50f), "Монстр у двери! Закрой дверь (E)", style);
             GUI.Label(new Rect(Screen.width / 2f - 300f, Screen.height / 2f - 30f, 600f, 50f), "Осталось: " + remaining.ToString("0.0") + " с", style);
         }
 
